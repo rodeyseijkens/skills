@@ -30,7 +30,7 @@ Every hyprmasq command names a window by its `address` from `hyprctl -j clients`
   It prints the address of the app's first window. An app that hands the launch to an instance already running (a browser, `footclient`, a single-instance terminal such as the user's `ghostty`) or that D-Bus starts makes the launch time out. Start a separate instance instead: `firefox --new-instance -P <profile>`, `ghostty --gtk-single-instance=false`.
 - **A window the user already has open**, when the task is about that window: take its address from `hyprctl -j clients | jq -r '.[] | "\(.address)  \(.workspace.name)  \(.class)  \(.title)"'`. A second window of an app the user is typing in shares its Wayland connection, so drags, held keys and modified clicks get unreliable there. Prefer a separate instance when you have the choice.
 
-Then open the window's input socket, and keep the path:
+Check `hyprctl -j hyprmasq eis list` first: a window that already has a socket is being driven by another agent, and `eis open` would hand you that agent's socket. Pick another window, or ask the user. Then open the window's input socket, and keep the path:
 
 ```sh
 socket=$(hyprctl hyprmasq eis open "$addr")
@@ -67,7 +67,7 @@ Ask first before any action that is irreversible or reaches other people: sendin
 
 The task is done when the read-back shows its target state. Then:
 
-1. `hyprctl hyprmasq lease "$addr" release` if you took a lease, and `hyprctl hyprmasq eis close "$addr"` for every socket you opened (`hyprctl hyprmasq eis list` shows them).
+1. `hyprctl hyprmasq lease "$addr" release` if you took a lease, and `hyprctl hyprmasq eis close "$addr"` for every socket you opened in this run.
 2. Close the windows you launched, unless the user wants to keep them: `hyprctl dispatch 'hl.dsp.window.close({ window = "address:0x…" })'`.
 3. Delete your screenshots.
 
@@ -99,7 +99,7 @@ hyprmasq-input --socket "$socket" keys ctrl+v
 
 `hyprctl hyprmasq clipboard` then says whether the paste took all of it.
 
-**New windows** that input opens (dialogs, file choosers) land on the driven window's workspace, floating and without the user's focus. Find them in `hyprctl -j clients` by the same `pid`, then open a socket on each.
+**New windows** that input opens (dialogs, file choosers) land on the driven window's workspace, floating and without the user's focus. Find them as the addresses in `hyprctl -j clients` that were not there before your input, then open a socket on each. Compare addresses rather than `pid`: a dialog from another process, such as a portal file chooser, has its own `pid` and may open on the user's workspace.
 
 **X11 apps** work, with menus as windows of their own and no lease, and they share the user's X clipboard: a paste there can paste the user's own clipboard. Prefer an app's Wayland mode when it has one.
 
