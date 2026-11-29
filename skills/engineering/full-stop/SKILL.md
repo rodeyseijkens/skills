@@ -20,8 +20,8 @@ reads like emphasis. The trigger means the user is not watching this thread:
 your updates go unread until long after you stop. You own the work from its
 current state to a PR that is ready to merge.
 
-Finish the change, prove it, review it, file it, and babysit it. Then stop. You
-never merge.
+Finish the change, prove it, commit it, review it, file it, and babysit it. Then
+stop. You never merge.
 
 ## Permission
 
@@ -31,8 +31,7 @@ A "full stop" request is the permission for the work below. It grants:
 - Rebasing and updating this task's branch, including `--force-with-lease`
   against the head SHA observed before the rebase.
 - Using the test methods that Proof needs, without asking first.
-- Approving `git-atomic-commit` plans: print each plan, then execute it with
-  the recommended option instead of asking.
+- Pre-approving `git-atomic-commit` plans (see its Approval section).
 
 ### Testing permission
 
@@ -66,7 +65,8 @@ prevent automatic merging, report the blocker before proceeding.
    smallest change that works. Fix the case that happened, not every case that
    could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See Proof.
-3. **Commit it** with the `git-atomic-commit` skill.
+3. **Commit it** with the `git-atomic-commit` skill. Commit every later fix the
+   same way before you re-review or push it.
 4. **Review it.** Run `code-review` on the changes since the branch point. If
    the user's request explicitly names council, run its workflow as a second
    review; you are not calling a user-invoked skill on your own. If the change
@@ -75,8 +75,7 @@ prevent automatic merging, report the blocker before proceeding.
 5. **File the PR** with the `pr` skill. Rebase onto the latest default branch
    first. The description carries one short line on how the change was proven.
 6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix and commit it with `git-atomic-commit`
-   before you push it.
+   failures. Get proof for each fix before you push it.
 7. **Stop at the gate.** Report the handoff. Never merge.
 8. **Report** in your final message: the PR link, the final head SHA, your
    proof, the review outcome, each decision you made for the user, and the
