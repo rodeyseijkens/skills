@@ -80,8 +80,8 @@ prevent automatic merging, report the blocker before proceeding.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr`, so something wakes you when the PR changes. In T3
-Code that is `watch_pull_request`; everywhere else it is `scripts/pr-wait`.
+watcher from `babysit-pr` (its Waiting section), so something wakes you when the
+PR changes.
 
 ## Proof
 
