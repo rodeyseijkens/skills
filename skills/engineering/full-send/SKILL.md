@@ -17,7 +17,7 @@ metadata:
 
 Use this only when the user clearly asks for **full send**. It is the merge-authorized counterpart to the local [`full-stop`](../full-stop/SKILL.md) workflow: follow full-stop's finish, proof, review, PR, and babysitting discipline, then merge only when its readiness gate passes.
 
-Updates and the final report may go unread until the work is complete. Stay active from the start through the merge gate; if CI or review is pending, use the repository's supported watcher instead of polling or sleeping.
+Updates and the final report may go unread until the work is complete. Stay active from the start through the merge gate; while CI or review is pending, wait with the watcher from `babysit-pr` (its Waiting section).
 
 ## Permission boundary
 
