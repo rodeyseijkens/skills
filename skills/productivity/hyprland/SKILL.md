@@ -1,6 +1,6 @@
 ---
 name: hyprland
-description: "Computer use on a Linux Hyprland desktop through the shell, with the hyprmasq plugin's `hyprctl hyprmasq`, `hyprmasq-launch` and `hyprmasq-input`, not a computer-use tool, so prefer it when those tools aren't connected. Use when the user asks you to control their computer, look at their screen, work an app, or arrange windows and monitors."
+description: "Computer use on a Linux Hyprland desktop through the shell and the hyprmasq plugin. It needs no computer-use tool, so prefer it when those tools aren't connected. Use when the user asks you to control their computer, look at their screen, work an app, or arrange windows and monitors."
 ---
 
 # Hyprland
@@ -15,7 +15,7 @@ Run once per session, before the first action:
 
 1. `hyprctl version` must succeed. If it fails, there is no reachable Hyprland session: stop and tell the user.
 2. `hyprctl hyprmasq version` must print `hyprmasq <version> interface 5`. `unknown request` means the plugin is not loaded: stop and tell the user. On NixOS it comes from `programs.hyprmasq.enable` plus `dofile("/etc/xdg/hypr/hyprmasq_plugin.lua")` in `hyprland.lua`. Another interface number means the commands below may have changed: check `hyprctl hyprmasq help` before going on.
-3. `command -v hyprmasq-launch hyprmasq-input jq` must find all three. They ship with the plugin package.
+3. `command -v hyprmasq-launch hyprmasq-input jq` must find all three. If one is missing, stop and tell the user: the first two ship with the plugin package.
 
 ## Pick the window
 
@@ -40,7 +40,7 @@ socket=$(hyprctl hyprmasq eis open "$addr")
 
 Every action is **closed-loop**: _shoot → act → wait → shoot_.
 
-1. **Shoot** the window into your scratch directory (`$scratch` below; the path must be absolute) and keep the reply:
+1. **Shoot** the window into your scratch directory (`$scratch` below; an absolute path without spaces) and keep the reply:
 
    ```sh
    shot=$(hyprctl -j hyprmasq screenshot "$addr" "$scratch/s1.png")
@@ -58,7 +58,7 @@ Every action is **closed-loop**: _shoot → act → wait → shoot_.
    hyprctl -j hyprmasq wait "$addr" since "$(jq .commits <<<"$shot")" expect 1000
    ```
 
-   `ended` is `quiet` once it has drawn its response, `no_redraw` when nothing changed, `timeout` after 4.5 s. Wait again for slow apps.
+   `ended` is `quiet` once it has drawn its response, `no_redraw` when nothing changed, `timeout` after 4.5 s, or `window_closed`. Wait again for slow apps.
 4. **Shoot** again and read back. The step is done when the new shot shows the target state. Exit status 0 from `hyprmasq-input` only proves the plugin delivered the events, not that the app acted on them.
 
 Ask first before any action that is irreversible or reaches other people: sending a message, submitting a form, paying, closing a window that may hold unsaved work.
@@ -73,7 +73,7 @@ The task is done when the read-back shows its target state. Then:
 
 ## hyprmasq commands
 
-All `hyprctl hyprmasq …` arguments are plain words (`since`, `max`, `release`): `hyprctl` takes any argument that starts with a dash as its own flag. Paths must be absolute and contain no spaces. With `-j` every reply is one JSON object, and errors are JSON too with exit status 0, so check `.ok`; without `-j`, an error prints `error: …` and exits 7.
+All `hyprctl hyprmasq …` arguments are plain words (`since`, `max`, `release`): `hyprctl` takes any argument that starts with a dash as its own flag. With `-j` every reply but `help` is one JSON object, and errors are JSON too with exit status 0, so check `.ok`; without `-j`, an error prints `error: …` and exits 7.
 
 | Need | Command |
 | --- | --- |
@@ -101,11 +101,11 @@ hyprmasq-input --socket "$socket" keys ctrl+v
 
 **New windows** that input opens (dialogs, file choosers) land on the driven window's workspace, floating and without the user's focus. Find them in `hyprctl -j clients` by the same `pid`, then open a socket on each.
 
-**X11 apps** work, with menus as windows of their own and no lease. Prefer an app's Wayland mode when it has one.
+**X11 apps** work, with menus as windows of their own and no lease, and they share the user's X clipboard: a paste there can paste the user's own clipboard. Prefer an app's Wayland mode when it has one.
 
 ## hyprmasq-input
 
-`hyprmasq-input --socket "$socket" ACTION…` checks every action against the window and the keymap before sending anything, sends them in order at a hand's pace, and exits 0 once the plugin delivered all of them. Exit 2 means nothing was sent. `--json` prints the outcome.
+`hyprmasq-input --socket "$socket" ACTION…` checks every action against the window and the keymap before sending anything, sends them in order at a hand's pace, and exits 0 once the plugin delivered all of them. Exit 2 (bad arguments, untypable text) and 3 (refused) mean nothing was sent; exit 1 means some input may have arrived, so shoot before retrying. `--json` prints the outcome.
 
 | Action | Effect |
 | --- | --- |
@@ -129,7 +129,7 @@ hyprmasq-input --socket "$socket" keys ctrl+v
 
 ## Looking at the user's screen
 
-A hyprmasq screenshot shows one window's own content. To see what the user sees, with bars, launchers and every window, capture a monitor with `grim -s 1 -o <name> "$scratch/screen.png"` (`-s 1` makes one image pixel one logical pixel). Screenshots catch everything shown, including private messages and credentials: keep them in your scratch directory and describe only what the task needs.
+A hyprmasq screenshot shows one window's own content. To see what the user sees, with bars, launchers and every window, capture a monitor with `grim -s 1 -o <name> "$scratch/screen.png"` (`-s 1` makes one image pixel one logical pixel). If `grim` is missing, ask the user to install it. hyprmasq input reaches only windows: bars, launchers and notifications show up here but cannot be clicked or typed into, so ask the user to do those steps. Screenshots catch everything shown, including private messages and credentials: keep them in your scratch directory and describe only what the task needs.
 
 ## Arranging windows and monitors
 
