@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: Take work through proof, review, pull request, CI/review follow-up, and merge when the user explicitly grants full-send authority.
+description: Take work through proof, commits, review, pull request, CI/review follow-up, and merge when the user explicitly grants full-send authority.
 disable-model-invocation: true
 metadata:
   credits:
@@ -26,7 +26,7 @@ An explicit **full send** request grants permission to:
 - Create a branch when starting on the default branch.
 - Rebase and update this task's own branch, using `--force-with-lease` against the observed head.
 - Use necessary test methods without separate confirmation.
-- Approve `git-atomic-commit` plans: print each plan, then execute it with the recommended option instead of asking.
+- Pre-approve `git-atomic-commit` plans (see its Approval section).
 - Merge this task's PR only after the merge gate below passes.
 
 It does not grant permission to delete data, change production, modify unrelated branches, bypass harness approvals, bypass branch protection, or merge another PR. Never use admin/bypass permissions or enable auto-merge/merge-queue participation unless the user separately authorized that behavior. If the repo's merge mechanism would auto-merge before the gate or bypass protections, stop and ask.
@@ -35,10 +35,10 @@ It does not grant permission to delete data, change production, modify unrelated
 
 1. **Finish.** Continue the user's stated goal with the smallest complete change. If on the default branch, create a task branch.
 2. **Prove.** Reproduce the original failure or run the most direct validation available. Run required CI-equivalent checks; for UI/runtime changes, inspect the actual experience when possible. Report anything not verified.
-3. **Commit.** Use the local `git-atomic-commit` skill.
+3. **Commit.** Use the local `git-atomic-commit` skill. Commit every later fix the same way before re-reviewing or pushing it.
 4. **Review.** Run the local `code-review` workflow on changes since the branch point. If the user explicitly names `council`, run it too. Fix real findings and re-review the final diff.
 5. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first. Include a short line explaining proof. Do not create a second PR if one already exists for the branch.
-6. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix and commit it with `git-atomic-commit` before pushing it.
+6. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix before pushing it.
 7. **Check the merge gate.** On the latest head, confirm:
    - Proof covers every change.
    - Required checks are green.
