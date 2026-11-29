@@ -19,5 +19,5 @@ Reachable only when you type them (`disable-model-invocation: true`).
 Model- or user-reachable (rich trigger phrasing so the model can reach for them).
 
 - **[grilling](./grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved.
-- **[hyprland](./hyprland/SKILL.md)**: Computer use on a Linux Hyprland desktop through the shell: see the screen, click and type into apps, and arrange windows and monitors.
+- **[hyprland](./hyprland/SKILL.md)**: Computer use on a Linux Hyprland desktop through the shell with hyprmasq: drive apps in the background without taking the cursor, see the screen, and arrange windows and monitors.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md, and any doc an agent reaches by a pointer.
