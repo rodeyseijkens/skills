@@ -15,7 +15,7 @@ metadata:
 
 # Full Send
 
-Use this only when the user clearly asks for **full send**. It is the merge-authorized counterpart to the local [`full-stop`](../full-stop/SKILL.md) workflow: follow full-stop's finish, proof, review, PR, and babysitting discipline, then merge only when its readiness gate passes.
+Use this only when the user clearly asks for **full send**. It is the merge-authorized counterpart to the local [`full-stop`](../full-stop/SKILL.md) workflow: follow full-stop's finish, proof, commit, review, PR, and babysitting discipline, then merge only when its readiness gate passes.
 
 Updates and the final report may go unread until the work is complete. Stay active from the start through the merge gate; while CI or review is pending, wait with the watcher from `babysit-pr` (its Waiting section).
 
@@ -26,6 +26,7 @@ An explicit **full send** request grants permission to:
 - Create a branch when starting on the default branch.
 - Rebase and update this task's own branch, using `--force-with-lease` against the observed head.
 - Use necessary test methods without separate confirmation.
+- Approve `git-atomic-commit` plans: print each plan, then execute it with the recommended option instead of asking.
 - Merge this task's PR only after the merge gate below passes.
 
 It does not grant permission to delete data, change production, modify unrelated branches, bypass harness approvals, bypass branch protection, or merge another PR. Never use admin/bypass permissions or enable auto-merge/merge-queue participation unless the user separately authorized that behavior. If the repo's merge mechanism would auto-merge before the gate or bypass protections, stop and ask.
@@ -34,10 +35,11 @@ It does not grant permission to delete data, change production, modify unrelated
 
 1. **Finish.** Continue the user's stated goal with the smallest complete change. If on the default branch, create a task branch.
 2. **Prove.** Reproduce the original failure or run the most direct validation available. Run required CI-equivalent checks; for UI/runtime changes, inspect the actual experience when possible. Report anything not verified.
-3. **Review.** Run the local `code-review` workflow on changes since the branch point. If the user explicitly names `council`, run it too. Fix real findings and re-review the final diff.
-4. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first. Include a short line explaining proof. Do not create a second PR if one already exists for the branch.
-5. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix before pushing it.
-6. **Check the merge gate.** On the latest head, confirm:
+3. **Commit.** Use the local `git-atomic-commit` skill.
+4. **Review.** Run the local `code-review` workflow on changes since the branch point. If the user explicitly names `council`, run it too. Fix real findings and re-review the final diff.
+5. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first. Include a short line explaining proof. Do not create a second PR if one already exists for the branch.
+6. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix and commit it with `git-atomic-commit` before pushing it.
+7. **Check the merge gate.** On the latest head, confirm:
    - Proof covers every change.
    - Required checks are green.
    - Review bots have finished and every finding is fixed or dismissed with a written reason.
@@ -45,8 +47,8 @@ It does not grant permission to delete data, change production, modify unrelated
    - The branch is current with its base and GitHub reports it mergeable.
    - The PR is open, non-draft, and not configured to merge without the user.
    - The merge method follows branch protection and repository policy.
-7. **Merge.** Only after all gate conditions pass, use the repository-approved merge method. Do not force-merge, bypass protections, or merge with unresolved blockers. Confirm GitHub reports the PR merged.
-8. **Report.** Include the PR URL, merge commit, proof, review/check outcome, decisions made, and remaining risk.
+8. **Merge.** Only after all gate conditions pass, use the repository-approved merge method. Do not force-merge, bypass protections, or merge with unresolved blockers. Confirm GitHub reports the PR merged.
+9. **Report.** Include the PR URL, merge commit, proof, review/check outcome, decisions made, and remaining risk.
 
 ## If blocked
 

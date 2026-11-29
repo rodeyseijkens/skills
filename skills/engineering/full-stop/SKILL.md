@@ -31,6 +31,8 @@ A "full stop" request is the permission for the work below. It grants:
 - Rebasing and updating this task's branch, including `--force-with-lease`
   against the head SHA observed before the rebase.
 - Using the test methods that Proof needs, without asking first.
+- Approving `git-atomic-commit` plans: print each plan, then execute it with
+  the recommended option instead of asking.
 
 ### Testing permission
 
@@ -64,21 +66,23 @@ prevent automatic merging, report the blocker before proceeding.
    smallest change that works. Fix the case that happened, not every case that
    could. If you are on the default branch, create a branch first.
 2. **Prove it.** Get proof for every change you made. See Proof.
-3. **Review it.** Run `code-review` on the changes since the branch point. If
+3. **Commit it** with the `git-atomic-commit` skill.
+4. **Review it.** Run `code-review` on the changes since the branch point. If
    the user's request explicitly names council, run its workflow as a second
    review; you are not calling a user-invoked skill on your own. If the change
    is high-risk and council was not named, recommend `/council` in the handoff
    instead. Fix real findings and re-review the final diff.
-4. **File the PR** with the `pr` skill. Rebase onto the latest default branch
+5. **File the PR** with the `pr` skill. Rebase onto the latest default branch
    first. The description carries one short line on how the change was proven.
-5. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
-   failures. Get proof for each fix before you push it.
-6. **Stop at the gate.** Report the handoff. Never merge.
-7. **Report** in your final message: the PR link, the final head SHA, your
+6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
+   failures. Get proof for each fix and commit it with `git-atomic-commit`
+   before you push it.
+7. **Stop at the gate.** Report the handoff. Never merge.
+8. **Report** in your final message: the PR link, the final head SHA, your
    proof, the review outcome, each decision you made for the user, and the
    remaining risk.
 
-Stay active from step 1 to step 7. If you end your turn while checks or bots are
+Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
 watcher from `babysit-pr` (its Waiting section), so something wakes you when the
 PR changes.
