@@ -56,11 +56,13 @@ Only after the full plan has been presented in the conversation. Use the `questi
 - **Partial commits present**: offer **Approve: with backup** (Recommended) and **Approve: no backup**.
 - **No partial commits**: offer **Approve** (Recommended) alone; whole-file commits are recoverable from the commits themselves.
 
+**Pre-approved**: when a calling workflow (such as `full-stop` or `full-send`) grants commit approval, print the plan, skip the `question` tool, and execute as **Approve: no backup**. Resolve Ambiguities yourself and list each decision in that workflow's report.
+
 **Approve: with backup** stashes the working tree (`git stash push -u -m "backup-before-atomic-commit"`), then `git stash apply` restores it, leaving the stash as a recovery net.
 
 ## Execution
 
-0. **Plan approved**: the plan was already listed out in the conversation and accepted via the `question` tool. Never execute against an unshown or unapproved plan.
+0. **Plan approved**: the plan was already listed out in the conversation and accepted via the `question` tool, or pre-approved (see Approval). Never execute against an unshown or unapproved plan.
 1. **Back up**: already done when "Approve: with backup" was chosen (see Approval).
 2. **Unstage all**: `git restore --staged .` (clean staging slate).
 3. **Commit in order**: for each group: `git add` for whole files; for partials, write the group's hunks to a patch file and stage it with `git apply --cached <patch>` (no interactive prompts), then `git commit -m "<message>"`.
