@@ -278,8 +278,9 @@ see:
   animations, transitions, drag and drop, focus and keyboard flows, loading
   states, a multi-step flow.
 - **Text** for everything else: test runs, CLI output, logs, API responses. Paste
-  it in a code block; text a reviewer can copy and search beats a picture of a
-  terminal. Show the exact test that now fails and passes, using pseudocode.
+  the output in a code block; text a reviewer can copy and search beats a
+  picture of a terminal. Sketch the test that now fails and passes as
+  pseudocode above its output.
 
 Capture and hosting steps are in [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md).
 Read it whenever the diff changes anything visible.
