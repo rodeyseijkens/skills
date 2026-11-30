@@ -53,13 +53,15 @@ the git remote for that repo: usually `origin`, or the fork's remote when
    `git push <remote> HEAD:refs/heads/pr-evidence`, and note `git rev-parse HEAD`
    as `<sha>`. When the push is rejected because another session pushed first,
    run step 4, then start again from step 1, up to three times.
-4. `git worktree remove <scratch>/pr-evidence`, then delete the
+4. From the main checkout, not the evidence worktree:
+   `git worktree remove <scratch>/pr-evidence`, then delete the
    `pr-evidence-tmp-<random>` branch if step 1 created one.
 
 Each file's URL is
-`https://github.com/<owner>/<repo>/raw/<sha>/<head-branch>/<file>`, where
-`<owner>/<repo>` is the repo you pushed to (the fork, for a PR from a fork).
-Percent-encode each path segment, so a `#` in a branch name becomes `%23`.
+`https://github.com/<owner>/<repo>/blob/<sha>/<head-branch>/<file>?raw=true`,
+where `<owner>/<repo>` is the repo you pushed to (the fork, for a PR from a
+fork). Percent-encode each path segment, so a `#` in a branch name becomes
+`%23`.
 
 Show a pair side by side:
 
