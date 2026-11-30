@@ -37,26 +37,29 @@ private details, or a one-line reason it could not be captured.
 Host the files on an orphan `pr-evidence` branch in the repo the PR's head
 branch lives in, one folder per head branch, and link them by commit SHA. The
 PR diff stays clean, and the links work for everyone who can see the repo. Push
-this branch only when the user asked you to open or update the PR.
+this branch only when the user asked you to open or update the PR. `<remote>` is
+the git remote for that repo: usually `origin`, or the fork's remote when
+`origin` is upstream.
 
 1. Add a worktree for the branch at `<scratch>/pr-evidence`:
-   - When `git fetch origin pr-evidence` succeeds:
+   - When `git fetch <remote> pr-evidence` succeeds:
      `git worktree add --detach <scratch>/pr-evidence FETCH_HEAD`
-   - When the fetch reports the branch missing: delete any local `pr-evidence`
-     branch, then `git worktree add --orphan <scratch>/pr-evidence`
-     (git 2.42+).
+   - When the fetch reports the branch missing:
+     `git worktree add --orphan -b pr-evidence-tmp-<random> <scratch>/pr-evidence`
+     (git 2.42+). The unique name leaves any local `pr-evidence` branch alone.
    - On any other fetch error, use the fallback below.
 2. Copy the captures into `<scratch>/pr-evidence/<head-branch>/`.
 3. In that worktree: `git add -A`, `git commit -m "evidence: <head-branch>"`,
-   `git push origin HEAD:refs/heads/pr-evidence`, and note `git rev-parse HEAD`
+   `git push <remote> HEAD:refs/heads/pr-evidence`, and note `git rev-parse HEAD`
    as `<sha>`. When the push is rejected because another session pushed first,
-   remove the worktree and start again from step 1, up to three times.
-4. `git worktree remove <scratch>/pr-evidence`, then delete the local
-   `pr-evidence` branch if step 1 created one.
+   run step 4, then start again from step 1, up to three times.
+4. `git worktree remove <scratch>/pr-evidence`, then delete the
+   `pr-evidence-tmp-<random>` branch if step 1 created one.
 
 Each file's URL is
 `https://github.com/<owner>/<repo>/raw/<sha>/<head-branch>/<file>`, where
 `<owner>/<repo>` is the repo you pushed to (the fork, for a PR from a fork).
+Percent-encode each path segment, so a `#` in a branch name becomes `%23`.
 
 Show a pair side by side:
 
