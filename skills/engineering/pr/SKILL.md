@@ -119,8 +119,8 @@ Output the title and body in this shape:
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+- **Before:** <screenshot/recording/output/failing test run>
+  **After:** <screenshot/recording/output/passing test run>
 
 ## Merge Danger
 
@@ -268,11 +268,24 @@ one or several; it is unlikely you need all of them.
 
 Concrete evidence that the change works. Show a before and after.
 
-Screenshots are S-tier when the environment is set up for it and the change is
-visual.
+Pick the medium by what a reviewer would otherwise have to run the branch to
+see:
 
-Execution-based evidence is A-tier: test results, console output. Show the exact
-test that now fails and passes, using pseudocode.
+- **Screenshots** for anything visible: UI, layout, styling, rendered docs or
+  charts, a TUI screen. Capture before and after even when tests also cover the
+  change; green tests do not show what the user sees.
+- **A recording** (GIF or video) when the change is motion or a sequence:
+  animations, transitions, drag and drop, focus and keyboard flows, loading
+  states, a multi-step flow.
+- **Text** for everything else: test runs, CLI output, logs, API responses. Paste
+  it in a code block; text a reviewer can copy and search beats a picture of a
+  terminal. Show the exact test that now fails and passes, using pseudocode.
+
+Capture and hosting steps are in [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md).
+Read it whenever the diff changes anything visible.
+
+Done when every visible change has a before and after image or recording in the
+body, or the body says in one line why it could not be captured.
 
 ### Merge Danger
 
