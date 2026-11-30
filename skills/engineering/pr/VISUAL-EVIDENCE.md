@@ -49,7 +49,8 @@ the git remote for that repo: usually `origin`, or the fork's remote when
      (git 2.42+). The unique name leaves any local `pr-evidence` branch alone.
    - On any other fetch error, use the fallback below.
 2. Copy the captures into `<scratch>/pr-evidence/<head-branch>/`.
-3. In that worktree: `git add -A`, `git commit -m "evidence: <head-branch>"`,
+3. In that worktree: `git add -f <head-branch>` (so ignore rules cannot skip a
+   capture), `git commit -m "evidence: <head-branch>"`,
    `git push <remote> HEAD:refs/heads/pr-evidence`, and note `git rev-parse HEAD`
    as `<sha>`. When the push is rejected because another session pushed first,
    run step 4, then start again from step 1, up to three times.
