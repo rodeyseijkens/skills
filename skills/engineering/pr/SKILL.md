@@ -274,7 +274,7 @@ see:
 - **Screenshots** for anything visible: UI, layout, styling, rendered docs or
   charts, a TUI screen. Capture before and after even when tests also cover the
   change; green tests do not show what the user sees.
-- **A recording** (GIF or video) when the change is motion or a sequence:
+- **A screen recording** when the change is motion or a sequence:
   animations, transitions, drag and drop, focus and keyboard flows, loading
   states, a multi-step flow.
 - **Text** for everything else: test runs, CLI output, logs, API responses. Paste
@@ -282,8 +282,9 @@ see:
   picture of a terminal. Sketch the test that now fails and passes as
   pseudocode above its output.
 
-Capture and hosting steps are in [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md).
-Read it whenever the diff changes anything visible.
+How to capture the files and reference them in the body is in
+[`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff changes
+anything visible.
 
 Done when every visible change has a before and after image or recording in the
 body, or the body says in one line why it could not be captured.
@@ -319,10 +320,14 @@ finds no remaining AI tells.
 ## Open
 
 When the user asked to create or open the PR, run `gh pr create` with that title
-and body against the base. Open a real PR rather than a draft so review bots run.
-If `gh pr create` fails because the GraphQL rate limit is used up, open it
-through REST with `gh api repos/<owner>/<repo>/pulls -f title=... -f head=...
--f base=... -F body=@<file>`.
+and body against the base, plus one `--attach <file>` per capture the body
+references (when uploads are unavailable, follow the fallback in
+`VISUAL-EVIDENCE.md` and leave `--attach` out). Open a real PR rather than a
+draft so review bots run. If `gh pr create` fails because the GraphQL rate limit
+is used up, open it through REST with `gh api repos/<owner>/<repo>/pulls -f
+title=... -f head=... -f base=... -F body=@<file>`. REST cannot attach files, so
+once the limit resets, add the captures the way `VISUAL-EVIDENCE.md` recovers a
+PR with missing uploads.
 
 Done when the command prints the PR URL. When they only asked for copy, stop after
 Unslop. If the user also asked to babysit it, continue with the `babysit-pr`
