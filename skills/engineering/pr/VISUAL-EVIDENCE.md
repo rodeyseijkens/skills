@@ -52,11 +52,14 @@ the git remote for that repo: usually `origin`, or the fork's remote when
 3. In that worktree: `git add -f <head-branch>` (so ignore rules cannot skip a
    capture), `git commit -m "evidence: <head-branch>"`,
    `git push <remote> HEAD:refs/heads/pr-evidence`, and note `git rev-parse HEAD`
-   as `<sha>`. When the push is rejected because another session pushed first,
-   run step 4, then start again from step 1, up to three times.
-4. From the main checkout, not the evidence worktree:
-   `git worktree remove <scratch>/pr-evidence`, then delete the
-   `pr-evidence-tmp-<random>` branch if step 1 created one.
+   as `<sha>`. When nothing is staged, the captures are already hosted: skip the
+   commit and push, and use `git rev-parse HEAD` as `<sha>`. When the push is
+   rejected because another session pushed first, run step 4, then start again
+   from step 1, up to three times.
+4. Always end here, also on failure. From the main checkout, not the evidence
+   worktree: `git worktree remove --force <scratch>/pr-evidence`, then delete
+   the `pr-evidence-tmp-<random>` branch if step 1 created one. The captures
+   are copies, so the originals stay in scratch.
 
 Each file's URL is
 `https://github.com/<owner>/<repo>/blob/<sha>/<head-branch>/<file>?raw=true`,
