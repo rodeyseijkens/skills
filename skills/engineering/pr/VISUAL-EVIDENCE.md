@@ -30,7 +30,7 @@ A longer recording stays an `.mp4` and is linked, because GitHub renders a
 video player only for files uploaded through its web UI.
 
 Done when every visible change has a before and an after file, each checked for
-private details.
+private details, or a one-line reason it could not be captured.
 
 ## Host
 
