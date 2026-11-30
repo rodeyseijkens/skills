@@ -97,8 +97,9 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Add one focused test that fails without the fix, when the behavior has none
   and the repo has a test setup.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
-  tests do not prove that the user experience works. Attach screenshots to the
-  PR when they help and you have a way to upload them.
+  tests do not prove that the user experience works. Attach before and after
+  screenshots, or a recording for motion, using the `pr` skill's
+  `VISUAL-EVIDENCE.md`.
 
 When you cannot find a way to prove a change, you do not have full confidence.
 Ask the user.
