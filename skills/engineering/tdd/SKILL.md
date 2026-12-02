@@ -10,6 +10,9 @@ metadata:
       alignment:
         date: "2026-11-25"
         commit: "6f7f7831a625f040a8e06a0e7954826b87ce775a"
+  dependencies:
+    - codebase-design
+    - code-review
 ---
 
 # Test-Driven Development

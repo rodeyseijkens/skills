@@ -19,6 +19,8 @@ Skills split on one axis: **who can invoke them**.
 
 A user-invoked skill may call the Skill tool for model-invoked skills, but never another user-invoked one.
 
+Each skill lists the other skills it needs in `metadata.dependencies`, so installing it also tells you which internal skills to install alongside it.
+
 ### Engineering
 
 Skills for code work: development, debugging, triage, shipping, and architecture.

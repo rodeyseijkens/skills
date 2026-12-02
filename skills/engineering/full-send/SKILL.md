@@ -11,6 +11,13 @@ metadata:
       alignment:
         date: "2026-11-25"
         commit: "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
+  dependencies:
+    - full-stop
+    - babysit-pr
+    - git-atomic-commit
+    - code-review
+    - council
+    - pr
 ---
 
 # Full Send

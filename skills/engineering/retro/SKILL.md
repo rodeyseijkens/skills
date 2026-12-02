@@ -11,6 +11,8 @@ metadata:
       alignment:
         date: "2026-11-25"
         commit: "6f7f7831a625f040a8e06a0e7954826b87ce775a"
+  dependencies:
+    - writing-for-agents
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
