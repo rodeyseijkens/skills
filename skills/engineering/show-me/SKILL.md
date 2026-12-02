@@ -142,5 +142,4 @@ Place each visual next to the short text it supports. Keep only the calls, files
 props, states, and boundaries needed to answer the user's current question or the
 options to resolve the current discussion point.
 
-Use one of these, use several, or use none when prose is clearer. Use your
-judgement and don't overwhelm the user.
+Use one or several; it is unlikely you need all of them. Use your judgement.

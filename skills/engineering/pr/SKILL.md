@@ -144,8 +144,9 @@ Skip all preambles and keep prose brief. Use the user's domain language from
 The first paragraph is the problem the user had, in their words, and what is now
 true. It must stand alone: a reader who stops there knows why the PR exists. Then
 call the Skill tool with "show-me" to choose the smallest diagram, diff, tree, or
-code sketch that makes the key point clear. Use the cluster map from above as the
-outline; each visual should name a real change in the diff.
+code sketch — not an HTML artifact — that makes the key point clear. Use the
+cluster map from above as the outline; each visual should name a real change in
+the diff.
 
 ### Evidence
 

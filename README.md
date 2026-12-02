@@ -19,7 +19,7 @@ Skills split on one axis: **who can invoke them**.
 
 A user-invoked skill may call the Skill tool for model-invoked skills, but never another user-invoked one.
 
-Each skill lists the other skills it needs in `metadata.dependencies`, so installing it also tells you which internal skills to install alongside it.
+A skill lists the internal skills it references in `metadata.dependencies`, so installing it tells you which internal skills to install alongside it. Entries are references, not an invocation order.
 
 ### Engineering
 
