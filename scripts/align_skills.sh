@@ -81,9 +81,20 @@ extract_credits() {
   ' "$file"
 }
 
+# Only curated category directories are tracked; other entries directly under
+# skills/ are local installs and are deliberately out of scope.
+TRACKED_SKILL_DIRS=(skills/engineering skills/in-progress skills/misc skills/productivity)
+tracked_skill_files() {
+  local dir
+  for dir in "${TRACKED_SKILL_DIRS[@]}"; do
+    [[ -d "$dir" ]] || continue
+    find "$dir" -type f -name SKILL.md
+  done | sort
+}
+
 while IFS= read -r skill_file; do
   extract_credits "$skill_file" >> "$CREDITS_TSV"
-done < <(find skills -type f -name SKILL.md -not -path 'skills/local/*' | sort)
+done < <(tracked_skill_files)
 
 if [[ ! -s "$CREDITS_TSV" ]]; then
   echo "No metadata.credits entries found under skills/." >&2
@@ -103,7 +114,7 @@ while IFS=$'\t' read -r local_name author organisation url baseline_date baselin
   repo=${BASH_REMATCH[2]}
   source_path=${BASH_REMATCH[3]}
   source_dir=${source_path%/*}
-  skill_file=$(find skills -type f -name SKILL.md -not -path 'skills/local/*' -print | while IFS= read -r f; do
+  skill_file=$(tracked_skill_files | while IFS= read -r f; do
     if grep -Fq "url: \"$url\"" "$f" || grep -Fq "url: '$url'" "$f" || grep -Fq "url: $url" "$f"; then printf '%s\n' "$f"; fi
   done | head -n1)
   [[ -n "$skill_file" ]] || continue

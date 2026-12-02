@@ -1,2 +1,7 @@
-skills/local/
-__pycache__/
+# Only the curated categories are tracked. Everything else dropped into skills/
+# (ad-hoc or externally installed skills) stays local and uncommitted.
+skills/*
+!skills/engineering/
+!skills/in-progress/
+!skills/misc/
+!skills/productivity/
