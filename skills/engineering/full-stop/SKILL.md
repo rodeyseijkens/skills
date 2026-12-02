@@ -73,19 +73,22 @@ prevent automatic merging, report the blocker before proceeding.
 2. **Prove it.** Get proof for every change you made. See Proof.
 3. **Commit it** with the `git-atomic-commit` skill. Commit every later fix the
    same way before you re-review or push it.
-4. **Review it.** Run `code-review` on the changes since the branch point. If
-   the user's request explicitly names council, run its workflow as a second
-   review; you are not calling a user-invoked skill on your own. If the change
-   is high-risk and council was not named, recommend `/council` in the handoff
-   instead. Fix real findings and re-review the final diff.
+4. **Review it.** Run `code-review` on the changes since the branch point. It
+   caps at two rounds and separates hard findings from judgement calls. Verify
+   each finding against the source before changing code. Fix hard findings,
+   dismiss false ones with evidence, and list soft findings as follow-ups instead
+   of opening another round. If the user's request explicitly names council, run
+   its workflow as a second review; you are not calling a user-invoked skill on
+   your own. If the change is high-risk and council was not named, recommend
+   `/council` in the handoff instead.
 5. **File the PR** with the `pr` skill. Rebase onto the latest default branch
    first. The description carries one short line on how the change was proven.
 6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 7. **Stop at the gate.** Report the handoff. Never merge.
 8. **Report** in your final message: the PR link, the final head SHA, your
-   proof, the review outcome, each decision you made for the user, and the
-   remaining risk.
+   proof, the review outcome, any dismissed findings, the soft follow-ups, each
+   decision you made for the user, and the remaining risk.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
