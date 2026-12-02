@@ -115,4 +115,4 @@ Off the main flow entirely.
 
 ## Precondition
 
-**`/project-agent-setup`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. Custom issue trackers also work.
+**`/project-agent-setup`**: run before your first engineering flow to configure the issue tracker, triage labels, and doc layout the other skills assume. It covers the supported trackers and custom workflows.
