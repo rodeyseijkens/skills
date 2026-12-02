@@ -19,6 +19,8 @@ Skills split on one axis: **who can invoke them**.
 
 A user-invoked skill may call the Skill tool for model-invoked skills, but never another user-invoked one.
 
+A skill lists the internal skills it references in `metadata.dependencies`, so installing it tells you which internal skills to install alongside it. Entries are references, not an invocation order.
+
 ### Engineering
 
 Skills for code work: development, debugging, triage, shipping, and architecture.
@@ -54,6 +56,7 @@ Skills for code work: development, debugging, triage, shipping, and architecture
 - **[codebase-design](skills/engineering/codebase-design/SKILL.md)**: Shared vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
 - **[code-review](skills/engineering/code-review/SKILL.md)**: Two-axis review of the changes since a fixed point: Standards and Spec, run in parallel sub-agents.
 - **[research](skills/engineering/research/SKILL.md)**: Spin up a background agent to investigate a question against primary sources, leaving a single cited Markdown note.
+- **[show-me](skills/engineering/show-me/SKILL.md)**: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
 - **[git-atomic-commit](skills/engineering/git-atomic-commit/SKILL.md)**: Split uncommitted git changes into atomic Conventional Commits and execute them. The shared commit primitive behind `commit`.
 - **[pr](skills/engineering/pr/SKILL.md)**: Write a problem-first pull request title and body with diagrams, evidence, and merge danger, then open the pull request when asked.
 - **[babysit-pr](skills/engineering/babysit-pr/SKILL.md)**: Monitor a pull request through review and CI, fixing real findings and reporting when it is ready.

@@ -2,6 +2,11 @@
 name: resolve-pr-comments
 description: "Work through unresolved PR review comments: validate each against the stack tip, post concise replies, resolve addressed threads, and fix approved findings."
 disable-model-invocation: true
+metadata:
+  dependencies:
+    - unslop
+    - leaving-pr-comments
+    - git-atomic-commit
 ---
 
 # Resolve PR comments
