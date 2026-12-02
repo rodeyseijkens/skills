@@ -75,10 +75,10 @@ prevent automatic merging, report the blocker before proceeding.
    same way before you re-review or push it.
 4. **Review it.** Run `code-review` on the changes since the branch point. It
    caps at two rounds and separates hard findings from judgement calls. Verify
-   each finding against the source before changing code. Fix hard findings,
-   dismiss false ones with evidence, and list soft findings as follow-ups instead
-   of opening another round. If the user's request explicitly names council, run
-   its workflow as a second review; you are not calling a user-invoked skill on
+   each finding against the source before changing code. Fix hard findings.
+   Dismiss false ones with evidence. List soft findings as follow-ups instead of
+   opening another round. If the user's request explicitly names council, run
+   its workflow as a second review. You are not calling a user-invoked skill on
    your own. If the change is high-risk and council was not named, recommend
    `/council` in the handoff instead.
 5. **File the PR** with the `pr` skill. Rebase onto the latest default branch
