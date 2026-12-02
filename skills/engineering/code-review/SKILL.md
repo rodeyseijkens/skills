@@ -40,9 +40,9 @@ Look for the originating spec, in this order:
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, skip the **Spec** axis and report "no spec available".
+4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** axis is skipped. Note "no spec available" in the final report.
 
-Use only a real artifact: an issue fetched from the tracker, a spec file, or text the user explicitly labels as the spec. Never infer one from the conversation, your implementation intent, or the diff. A Spec review against an invented spec is not a review.
+Use only a real artifact: an issue fetched from the tracker, a spec file, or text the user explicitly labels as the spec. Never infer one from the conversation, your implementation intent, or the diff.
 
 ### 3. Identify the standards sources
 
@@ -72,31 +72,29 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
 
-**Cap: two rounds.** Round 1 reviews the full diff. Round 2 reviews only the changes since round 1 and only the axis that had a hard finding. After round 2, stop and report; remaining soft findings become follow-ups.
+**The cap is two rounds.** Round 1 reviews the full diff. Round 2 reviews only the changes since round 1 and only the axis that had a hard finding. After round 2, stop and report.
 
-**Classify every finding.** A hard finding is a bug, a broken command or interface, a missing required behaviour, or a documented-standard breach. Baseline smells and optional improvements are soft: report them, but they never trigger a fix or another round. Verify each finding against the source before changing anything; dismiss false findings with the evidence, and include the dismissed list in the next round so it is not raised again.
+**Classify every finding.** A hard finding is a bug, a broken command or interface, a missing required behaviour, or a documented-standard breach. Baseline smells and optional improvements are soft: report them, but they never trigger a fix or another round. Verify each finding against the source before changing anything. Dismiss false findings with the evidence. Include the dismissed list in the next round so it is not raised again.
 
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - Any dismissed findings, with an instruction not to re-raise them.
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Label each finding hard or soft. A documented-standard breach can be hard; a baseline smell is always soft, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "For each relevant file or hunk, report (a) every place the diff violates a documented standard, citing the standard file and rule, and (b) any baseline smell, naming it and quoting the hunk. Label each finding hard or soft. A documented-standard breach can be hard. A baseline smell is always soft. A documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
-- The path or fetched contents of the spec. If there is no spec artifact, do not spawn this axis.
+- The path or fetched contents of the spec.
 - Any dismissed findings, with an instruction not to re-raise them.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Label each finding hard or soft. Quote the spec line for each finding. Under 400 words."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
 
 ### 5. Aggregate
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
 
-Classify every finding as hard or soft. Only hard findings justify a fix and a round-2 review; report soft findings as follow-ups.
+Only hard findings justify a fix and a round-2 review. Report soft findings as follow-ups.
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
