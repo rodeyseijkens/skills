@@ -43,7 +43,7 @@ It does not grant permission to delete data, change production, modify unrelated
 1. **Finish.** Continue the user's stated goal with the smallest complete change. If on the default branch, create a task branch.
 2. **Prove.** Reproduce the original failure or run the most direct validation available. Run required CI-equivalent checks; for UI/runtime changes, inspect the actual experience when possible. Report anything not verified.
 3. **Commit.** Use the local `git-atomic-commit` skill. Commit every later fix the same way before re-reviewing or pushing it.
-4. **Review.** Run the local `code-review` workflow on changes since the branch point. If the user explicitly names `council`, run it too. Fix real findings and re-review the final diff.
+4. **Review.** Follow `full-stop`'s Review step (step 4): its two-round cap, hard and soft findings, council rule, and spec rule, with the full-send request as the spec.
 5. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first. Include a short line explaining proof. Do not create a second PR if one already exists for the branch.
 6. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix before pushing it.
 7. **Check the merge gate.** On the latest head, confirm:
