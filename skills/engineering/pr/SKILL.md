@@ -18,6 +18,7 @@ metadata:
         date: "2026-12-03"
         commit: "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
   dependencies:
+    - code-review
     - show-me
     - unslop
     - babysit-pr
@@ -43,6 +44,26 @@ can name another. The range is `base...HEAD`. Uncommitted files are not in the
 PR: mention them, leave them out of the copy.
 
 Done when the base and range are known.
+
+## Review before push
+
+Every commit pushed to the PR passes `code-review` first. This holds for the
+first push, for updates to an existing PR, and for every later push from
+`babysit-pr`.
+
+A commit is **reviewed** when `code-review` covered it in this session, or when
+it is a clean rebase of reviewed commits. A rebase with hand-resolved conflicts
+is new code: review it.
+
+When the range holds unreviewed commits, call the Skill tool with "code-review".
+Set the fixed point to the last reviewed commit, or to the merge-base with the
+base branch when nothing is reviewed yet. Each review keeps `code-review`'s
+two-round cap. Commit each fix for a hard finding, and carry soft findings as
+follow-ups into the report.
+
+Done when every commit in the range is reviewed and no hard finding is open.
+Push only then. A hard finding still open after round 2 goes to the user
+instead of the remote.
 
 ## Map
 
