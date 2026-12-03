@@ -88,9 +88,9 @@ Publish tickets in dependency order (blockers first) so you can reference real t
 Prefer the tracker's **native sub-issues** for parent → slice and **native blocking edges** for `Blocked by` where the tracker supports them. Keep the body sections below as the fallback when it doesn't.
 
 <ticket-template>
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the issue tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 
