@@ -47,19 +47,19 @@ Done when the base and range are known.
 
 ## Review before push
 
-Every commit pushed to the PR passes `code-review` first. This holds for the
-first push, for updates to an existing PR, and for every later push from
-`babysit-pr`.
+When this run will push, every commit pushed to the PR passes `code-review`
+first. This holds for the first push, for updates to an existing PR, and for
+every later push from `babysit-pr`. A copy-only request skips this section.
 
 A commit is **reviewed** when `code-review` covered it in this session, or when
-it is a clean rebase of reviewed commits. A rebase with hand-resolved conflicts
-is new code: review it.
+it is a clean rebase of a reviewed commit. A commit with hand-resolved rebase
+conflicts is new code: it is unreviewed.
 
 When the range holds unreviewed commits, call the Skill tool with "code-review".
-Set the fixed point to the last reviewed commit, or to the merge-base with the
-base branch when nothing is reviewed yet. Each review keeps `code-review`'s
-two-round cap. Commit each fix for a hard finding, and carry soft findings as
-follow-ups into the report.
+Set the fixed point to the parent of the earliest unreviewed commit in the
+current range, so the diff covers every unreviewed commit and nothing from the
+base branch. Each review keeps `code-review`'s two-round cap. Commit each fix
+for a hard finding, and list soft findings for the user as follow-ups.
 
 Done when every commit in the range is reviewed and no hard finding is open.
 Push only then. A hard finding still open after round 2 goes to the user
