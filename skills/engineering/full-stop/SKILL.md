@@ -80,9 +80,10 @@ prevent automatic merging, report the blocker before proceeding.
    opening another round. If the user's request explicitly names council, run
    its workflow as a second review. You are not calling a user-invoked skill on
    your own. If the change is high-risk and council was not named, recommend
-   `/council` in the handoff instead. Whenever `code-review` runs in this
-   workflow and finds no issue or spec file, give it the user's full-stop
-   request, quoted verbatim, as the spec.
+   `/council` in the handoff instead. By starting full-stop, the user labels
+   their full-stop request as the spec. Whenever `code-review` runs in this
+   workflow, including the reviews `pr` triggers, and finds no issue or spec
+   file, give it that request, quoted verbatim, as the spec.
 5. **File the PR** with the `pr` skill. Rebase onto the latest default branch
    first. The description carries one short line on how the change was proven.
 6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
