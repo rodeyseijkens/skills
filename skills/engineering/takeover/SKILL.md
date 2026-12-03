@@ -9,7 +9,7 @@ metadata:
       organisation: t3dotgg
       url: "https://github.com/t3dotgg/tstack/blob/main/skills/takeover/SKILL.md"
       alignment:
-        date: "2026-11-25"
+        date: "2026-12-03"
         commit: "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
   dependencies:
     - modernize

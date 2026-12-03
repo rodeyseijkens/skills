@@ -9,8 +9,8 @@ metadata:
       organisation: cursor
       url: "https://github.com/cursor/plugins/blob/main/pstack/skills/unslop/SKILL.md"
       alignment:
-        date: "2026-11-25"
-        commit: "41e400932eca14f289e7db717a70455256b6d388"
+        date: "2026-12-03"
+        commit: "ee0b0d82edfc0b352f78943a4703b7866d0f98e6"
 ---
 
 # Unslop
