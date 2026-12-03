@@ -8,8 +8,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md"
       alignment:
-        date: "2026-11-25"
-        commit: "6f7f7831a625f040a8e06a0e7954826b87ce775a"
+        date: "2026-12-03"
+        commit: "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
 ---
 
 Interview the user relentlessly about every aspect of this until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
