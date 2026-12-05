@@ -26,8 +26,12 @@ Actual comment starts here.
 
 ## Attribution values
 
-- `<model>`: the verified public name of the model that wrote the comment. If the
-  harness does not expose a model name, use the harness name. Do not guess.
+- `<model>`: the human-readable name of the model that wrote the comment, as
+  reported by the harness, runtime info, or model catalog. Treat models reported
+  by the harness as public by default; do not omit or replace a known model name
+  because it is newer than your training cutoff or unfamiliar. Use the harness
+  name alone only when the harness does not expose a model name. Do not guess or
+  substitute another model's name.
 - `<user>`: resolve with `gh api user --jq .name`. If that returns nothing, fall
   back to `git config user.name`. Ask only when both fail.
 
