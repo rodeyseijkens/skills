@@ -11,6 +11,8 @@ metadata:
       alignment:
         date: "2026-12-05"
         commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
+  dependencies:
+    - pr
 ---
 
 # Project Agent Setup
