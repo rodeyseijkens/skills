@@ -9,8 +9,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md"
       alignment:
-        date: "2026-12-03"
-        commit: "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        date: "2026-12-05"
+        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
 ---
 
 Wait, I don't understand where you've got to here. Re-pitch that: give me a little bit of context, talk in ASD-STE100 Simplified Technical English, and use the ubiquitous language from `GLOSSARY.md` (follow `GLOSSARY-MAP.md` to the right one if the repo has more than one).

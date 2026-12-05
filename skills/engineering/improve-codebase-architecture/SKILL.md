@@ -9,8 +9,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md"
       alignment:
-        date: "2026-12-03"
-        commit: "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        date: "2026-12-05"
+        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
   dependencies:
     - codebase-design
     - grilling
