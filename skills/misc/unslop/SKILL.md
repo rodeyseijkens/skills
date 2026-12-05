@@ -1,7 +1,6 @@
 ---
 name: unslop
-description: Cut AI tells from any writing.
-disable-model-invocation: true
+description: Cut AI tells from any writing. The shared editing pass behind `pr` and `resolve-pr-comments`. Use when the user asks to unslop text, or another skill calls for it.
 metadata:
   credits:
     - skill: unslop
