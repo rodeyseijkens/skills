@@ -60,6 +60,7 @@ Skills for code work: development, debugging, triage, shipping, and architecture
 - **[git-atomic-commit](skills/engineering/git-atomic-commit/SKILL.md)**: Split uncommitted git changes into atomic Conventional Commits and execute them. The shared commit primitive behind `commit`.
 - **[pr](skills/engineering/pr/SKILL.md)**: Write a problem-first pull request title and body with diagrams, evidence, and merge danger, then open the pull request when asked.
 - **[babysit-pr](skills/engineering/babysit-pr/SKILL.md)**: Monitor a pull request through review and CI, fixing real findings and reporting when it is ready.
+- **[catch-up](skills/engineering/catch-up/SKILL.md)**: Get back into an old thread: check whether the work is still needed, then drop it cleanly or modernize it and summarize where it stands.
 - **[modernize](skills/engineering/modernize/SKILL.md)**: Rebase an old PR and decide whether it should still exist. Use when asked to rebase a PR or to modernize it.
 - **[leaving-pr-comments](skills/engineering/leaving-pr-comments/SKILL.md)**: Use whenever leaving a comment on GitHub on the user's behalf.
 - **[wizard](skills/engineering/wizard/SKILL.md)**: Generate an interactive bash wizard that walks a human through steps only they can perform.
