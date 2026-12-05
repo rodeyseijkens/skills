@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: Get back into an old thread: check whether the work is still needed, then drop it cleanly or modernize it and summarize where it stands.
+description: "Get back into an old thread: check whether the work is still needed, then drop it cleanly or modernize it and summarize where it stands."
 disable-model-invocation: true
 metadata:
   credits:
