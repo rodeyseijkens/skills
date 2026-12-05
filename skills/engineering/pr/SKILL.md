@@ -8,15 +8,15 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
       alignment:
-        date: "2026-12-03"
-        commit: "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        date: "2026-12-05"
+        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
     - skill: file-pr
       author: Theo Browne
       organisation: t3dotgg
       url: "https://github.com/t3dotgg/tstack/blob/main/skills/file-pr/SKILL.md"
       alignment:
-        date: "2026-12-03"
-        commit: "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
+        date: "2026-12-05"
+        commit: "680a65b151827c0844366a1aa03ef419d977dacf"
   dependencies:
     - code-review
     - show-me

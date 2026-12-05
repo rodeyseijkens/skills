@@ -10,8 +10,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md"
       alignment:
-        date: "2026-12-03"
-        commit: "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+        date: "2026-12-05"
+        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
 ---
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.

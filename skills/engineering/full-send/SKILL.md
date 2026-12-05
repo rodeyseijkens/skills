@@ -9,8 +9,8 @@ metadata:
       organisation: t3dotgg
       url: "https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md"
       alignment:
-        date: "2026-12-03"
-        commit: "11e37a74d0a6868c121cd0910ab2b3bd9873b92a"
+        date: "2026-12-05"
+        commit: "680a65b151827c0844366a1aa03ef419d977dacf"
   dependencies:
     - full-stop
     - babysit-pr
