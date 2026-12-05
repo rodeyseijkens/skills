@@ -90,7 +90,7 @@ Communication and style skills.
 
 **Model-invoked**
 
-- **[unslop](skills/misc/unslop/SKILL.md)**: Cut AI tells from any writing. Must always apply.
+- **[unslop](skills/misc/unslop/SKILL.md)**: Cut AI tells from any writing. The shared editing pass behind `pr` and `resolve-pr-comments`.
 - **[caveman](skills/misc/caveman/SKILL.md)**: Ultra-compressed communication mode. Speaks like a smart caveman while keeping full technical accuracy.
 
 ## In progress
