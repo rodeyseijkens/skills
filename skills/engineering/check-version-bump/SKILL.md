@@ -1,6 +1,6 @@
 ---
 name: check-version-bump
-description: Audit dependency version bumps before committing: delegate each bump to a fresh research subagent, then aggregate blockers, behavior changes, and safe updates into one report.
+description: "Audit dependency version bumps before committing: delegate each bump to a fresh research subagent, then aggregate blockers, behavior changes, and safe updates into one report."
 disable-model-invocation: true
 ---
 
