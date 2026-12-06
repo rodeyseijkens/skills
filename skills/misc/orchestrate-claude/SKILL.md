@@ -18,7 +18,7 @@ Route each task by the shape of its answer, taking the first that fits:
 
 | Submind       | Model  | Effort                                       | Takes                                                                                                          |
 | ------------- | ------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| deep-reasoner | Opus   | `high`; `xhigh` for tasks past 30 minutes    | Judgement: architecture, complex debugging, algorithm design, code review, audits, migrations.                |
+| deep-reasoner | Opus   | `high`; `xhigh` for tasks past 30 minutes    | Judgement: architecture, complex debugging, algorithm design, code review, audits, migration planning.         |
 | fast-worker   | Sonnet | `medium`; `high` for long or multi-file work | Mechanical: boilerplate, code generation, tests, formatting, simple edits, running a suite to report failures. |
 | classifier    | Haiku  | `low`; `medium` when it must open files      | Labels: classification, extraction, yes/no checks, sorting, summarising tool or page output, screening.        |
 
@@ -64,6 +64,6 @@ This step is done when every task is complete or blocked with a stated reason.
 
 ### 3. Synthesize
 
-Run the project's checks (tests, typecheck, lint) over the combined result; a submind's report is a claim until the checks pass. Route any failure back through step 2.
+Have a fast-worker run the project's checks (tests, typecheck, lint) over the combined result and report only the failures; a submind's report is a claim until the checks pass. Route any failure back through step 2.
 
 Reply with one line per task: its outcome, or for a blocked task, what would unblock it.
