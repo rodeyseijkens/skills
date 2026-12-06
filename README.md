@@ -87,7 +87,11 @@ General workflow tools, not code-specific.
 
 ### Misc
 
-Communication and style skills.
+Communication, style, and other standalone skills.
+
+**User-invoked**
+
+- **[orchestrate-claude](skills/misc/orchestrate-claude/SKILL.md)**: Run a task as orchestrator: plan it, send deep reasoning to Opus, mechanical work to Sonnet, and classification to Haiku subagents, then synthesize the results.
 
 **Model-invoked**
 
