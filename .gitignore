@@ -5,3 +5,5 @@ skills/*
 !skills/in-progress/
 !skills/misc/
 !skills/productivity/
+
+node_modules/
