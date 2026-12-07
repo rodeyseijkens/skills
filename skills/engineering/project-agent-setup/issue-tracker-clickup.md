@@ -81,7 +81,7 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is a single task with **child** tasks as tickets.
 
-- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body holds the effort brief (destination, diagrams, downstream contract) plus links into the GLOSSARY doc, never its contents. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
+- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body holds the effort brief (destination, pipeline and taxonomy diagrams, downstream contract) plus links into the GLOSSARY doc, never its contents. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
 - **Child ticket**: a task created as a ClickUp subtask of the map (`--parent <map-id>`). Tags: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). The body is the question.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's subtasks with `clickup task view <map-id> --recursive --json --jq '.subtasks[]?'`, then bulk-view their IDs for full status, tags, assignees, and dependencies. Keep the open tasks tagged `wayfinder:<type>`, then drop any with an assignee or an open blocker. Use the status test in **Count open blockers**. Start with the first task in that array.
