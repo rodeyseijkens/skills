@@ -48,6 +48,17 @@ ClickUp has no repo-scoped `#42`. A task is identified by its native ID (`86abc1
 - **Link a PR**: on GitHub, `clickup link pr <number> --task <task-id>`, or `clickup link pr` from a branch named `feature/CU-abc123-...`. `clickup link branch` and `clickup link commit` do the same for those objects. On GitLab, `clickup link pr` does not work. Add the MR URL to the task description or a comment instead.
 - **Search**: `clickup task search "..."` when the ID is unknown. Search is a local index and can lag deletions. Add `--space` or `--folder` to scope a sweep, and read its "Not shown:" line.
 
+## Docs
+
+Domain docs live as ClickUp Docs parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. ADRs are one page per ADR named `ADR-NNNN — <title>`. The context/glossary doc is named `<effort> — Context`. Link docs from the map's Notes and Architecture decisions; never paste their content into the map body.
+
+- **List docs**: `clickup doc list --parent-id <list-id> --parent-type LIST`.
+- **Create a doc**: `clickup doc create --name "..." --parent-id <list-id> --parent-type LIST --create-page=false`. The returned doc id is what the `page` commands take. Docs render at `https://app.clickup.com/<workspace-id>/v/dc/<doc-id>`.
+- **Create a page**: `clickup doc page create <doc-id> --name "..." --content "..." --content-format text/md`.
+- **Edit a page**: `clickup doc page edit <doc-id> <page-id> --content "..." --content-format text/md --content-edit-mode replace`. Content is markdown; `--content-edit-mode` controls replace vs append (default `replace`).
+- **View a page**: `clickup doc page view <doc-id> <page-id>`.
+- **Placement**: the wayfinder map keeps Destination, Notes, Decisions so far, Architecture decisions (ADRs as links), Not yet specified, Out of scope. Glossary, CONTEXT and ADRs belong in Docs; the map links to them. Domain-modeling output (GLOSSARY / ADR equivalents) is written as doc pages, not appended to the map description.
+
 ## Triage roles are tags
 
 ClickUp has workflow **statuses** and freeform **tags**. The five canonical triage roles are stored as **tags** so they can change independently of the space's workflow. The category roles (`bug`, `enhancement`) are tags too. Check `clickup tag list --space-id <space-id>` before inventing one. Create missing tags with `clickup tag create <name> --space-id <space-id>`.
@@ -70,7 +81,7 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is a single task with **child** tasks as tickets.
 
-- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
+- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body may carry a short links list to the context/ADR docs; it does not restate their content. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
 - **Child ticket**: a task created as a ClickUp subtask of the map (`--parent <map-id>`). Tags: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). The body is the question.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's subtasks with `clickup task view <map-id> --recursive --json --jq '.subtasks[]?'`, then bulk-view their IDs for full status, tags, assignees, and dependencies. Keep the open tasks tagged `wayfinder:<type>`, then drop any with an assignee or an open blocker. Use the status test in **Count open blockers**. Start with the first task in that array.
