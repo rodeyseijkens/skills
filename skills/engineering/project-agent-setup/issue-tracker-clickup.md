@@ -50,7 +50,7 @@ ClickUp has no repo-scoped `#42`. A task is identified by its native ID (`86abc1
 
 ## Docs
 
-Domain docs live as ClickUp Docs parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. Docs follow a **GLOSSARY** shape: one doc named `GLOSSARY` whose root page indexes the contexts; one page per context named after the context (e.g. `grasse-review-pipeline`) holding its glossary; an `adr` page beneath it holding one page per ADR named `ADR-NNNN — <title>`. Destination and pipeline context live in a separate `<effort> — Context` doc. Link docs from the map's Notes and Architecture decisions; never paste their content into the map body.
+Domain docs live as ClickUp Docs parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. Docs follow a **GLOSSARY** shape: one doc named `GLOSSARY` whose root page indexes the contexts; one page per context named after the context, holding its glossary; an `adr` page beneath the context page holding one page per ADR named `ADR-NNNN — <title>`. Destination and pipeline context live in a separate `<effort> — Context` doc. Link docs from the map's Notes and Architecture decisions; never paste their content into the map body.
 
 - **List docs**: `clickup doc list --parent-id <list-id> --parent-type LIST`.
 - **Create a doc**: `clickup doc create --name "..." --parent-id <list-id> --parent-type LIST --create-page=false`. The returned doc id is what the `page` commands take. Docs render at `https://app.clickup.com/<workspace-id>/v/dc/<doc-id>`.
