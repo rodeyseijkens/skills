@@ -54,7 +54,7 @@ Domain docs live as ClickUp Docs parented to the repo's configured list (`--pare
 
 - **List docs**: `clickup doc list --parent-id <list-id> --parent-type LIST`.
 - **Create a doc**: `clickup doc create --name "..." --parent-id <list-id> --parent-type LIST --create-page=false`. The returned doc id is what the `page` commands take. Docs render at `https://app.clickup.com/<workspace-id>/v/dc/<doc-id>`.
-- **Create a page**: `clickup doc page create <doc-id> --name "..." --content "..." --content-format text/md`. Nest it under another page with `--parent-page-id <page-id>` (e.g. the context page under the root index, `adr` under the context page, an ADR page under `adr`).
+- **Create a page**: `clickup doc page create <doc-id> --parent-page-id <page-id> --name "..." --content "..." --content-format text/md`. Nest under another page with `--parent-page-id` (e.g. the root index, the context page, or `adr`); omit it for a top-level page.
 - **Edit a page**: `clickup doc page edit <doc-id> <page-id> --content "..." --content-format text/md --content-edit-mode replace`. Content is markdown; `--content-edit-mode` controls replace vs append (default `replace`).
 - **View a page**: `clickup doc page view <doc-id> <page-id>`.
 - **Placement**: the wayfinder map keeps Destination, Notes, Decisions so far, Architecture decisions (ADRs as links), Not yet specified, Out of scope. Domain-modeling output (GLOSSARY / ADR equivalents) is written as pages in GLOSSARY-MAP, never appended to the map description.
