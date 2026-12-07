@@ -50,14 +50,14 @@ ClickUp has no repo-scoped `#42`. A task is identified by its native ID (`86abc1
 
 ## Docs
 
-Domain docs live as ClickUp Docs parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. ADRs are one page per ADR named `ADR-NNNN — <title>`. The context/glossary doc is named `<effort> — Context`. Link docs from the map's Notes and Architecture decisions; never paste their content into the map body.
+Domain docs live as ClickUp Docs parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. Docs follow a **GLOSSARY-MAP** shape: one doc named `GLOSSARY-MAP` whose root page indexes the contexts; one child page per context named `<context>/GLOSSARY`; an `adr` page beneath it holding one page per ADR named `ADR-NNNN — <title>`. Destination and pipeline context live in a separate `<effort> — Context` doc. Link docs from the map's Notes and Architecture decisions; never paste their content into the map body.
 
 - **List docs**: `clickup doc list --parent-id <list-id> --parent-type LIST`.
 - **Create a doc**: `clickup doc create --name "..." --parent-id <list-id> --parent-type LIST --create-page=false`. The returned doc id is what the `page` commands take. Docs render at `https://app.clickup.com/<workspace-id>/v/dc/<doc-id>`.
-- **Create a page**: `clickup doc page create <doc-id> --name "..." --content "..." --content-format text/md`.
+- **Create a page**: `clickup doc page create <doc-id> --name "..." --content "..." --content-format text/md`. Nest it under another page with `--parent-page-id <page-id>` (e.g. the context page under the root index, `adr` under the context page, an ADR page under `adr`).
 - **Edit a page**: `clickup doc page edit <doc-id> <page-id> --content "..." --content-format text/md --content-edit-mode replace`. Content is markdown; `--content-edit-mode` controls replace vs append (default `replace`).
 - **View a page**: `clickup doc page view <doc-id> <page-id>`.
-- **Placement**: the wayfinder map keeps Destination, Notes, Decisions so far, Architecture decisions (ADRs as links), Not yet specified, Out of scope. Glossary, CONTEXT and ADRs belong in Docs; the map links to them. Domain-modeling output (GLOSSARY / ADR equivalents) is written as doc pages, not appended to the map description.
+- **Placement**: the wayfinder map keeps Destination, Notes, Decisions so far, Architecture decisions (ADRs as links), Not yet specified, Out of scope. Domain-modeling output (GLOSSARY / ADR equivalents) is written as pages in GLOSSARY-MAP, never appended to the map description.
 
 ## Triage roles are tags
 
@@ -81,7 +81,7 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is a single task with **child** tasks as tickets.
 
-- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body may carry a short links list to the context/ADR docs; it does not restate their content. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
+- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body carries only links into GLOSSARY-MAP and the Context doc, never their contents. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
 - **Child ticket**: a task created as a ClickUp subtask of the map (`--parent <map-id>`). Tags: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). The body is the question.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's subtasks with `clickup task view <map-id> --recursive --json --jq '.subtasks[]?'`, then bulk-view their IDs for full status, tags, assignees, and dependencies. Keep the open tasks tagged `wayfinder:<type>`, then drop any with an assignee or an open blocker. Use the status test in **Count open blockers**. Start with the first task in that array.
