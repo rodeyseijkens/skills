@@ -50,7 +50,7 @@ ClickUp has no repo-scoped `#42`. A task is identified by its native ID (`86abc1
 
 ## Docs
 
-Domain docs live as a single ClickUp Doc named `GLOSSARY`, parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. Its root page indexes the contexts; one child page per context, named after the context, holds that context's domain glossary. Beneath the context page sit a `context` page (destination, pipeline diagrams, downstream contract) and an `adr` page holding one page per ADR named `ADR-NNNN — <title>`. There is no separate Context doc; everything lives under GLOSSARY. Link docs from the map's Notes and Architecture decisions; never paste their content into the map body.
+Domain docs live as one ClickUp Doc named `GLOSSARY` per list, parented to the repo's configured list (`--parent-type LIST`), not in task descriptions. Its root page indexes the contexts; one child page per context, named after the context, holds that context's domain glossary. Beneath the context page sit a `context` page (destination, pipeline diagrams, downstream contract) and an `adr` page holding one page per ADR named `ADR-NNNN — <title>`. There is no separate Context doc; everything lives under GLOSSARY. Link it from the map's Notes and Architecture decisions; never paste its content into the map body.
 
 - **List docs**: `clickup doc list --parent-id <list-id> --parent-type LIST`.
 - **Create a doc**: `clickup doc create --name "..." --parent-id <list-id> --parent-type LIST --create-page=false`. The returned doc id is what the `page` commands take. Docs render at `https://app.clickup.com/<workspace-id>/v/dc/<doc-id>`.
@@ -81,7 +81,7 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is a single task with **child** tasks as tickets.
 
-- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body carries only links into the GLOSSARY doc, never their contents. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
+- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body carries only links into the GLOSSARY doc, never its contents. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
 - **Child ticket**: a task created as a ClickUp subtask of the map (`--parent <map-id>`). Tags: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). The body is the question.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's subtasks with `clickup task view <map-id> --recursive --json --jq '.subtasks[]?'`, then bulk-view their IDs for full status, tags, assignees, and dependencies. Keep the open tasks tagged `wayfinder:<type>`, then drop any with an assignee or an open blocker. Use the status test in **Count open blockers**. Start with the first task in that array.
