@@ -81,8 +81,20 @@ Read it as in **Read an issue** above.
 
 Used by `/wayfinder`. The **map** is a single task with **child** tasks as tickets.
 
-- **Map**: a single task in the configured list tagged `wayfinder:map`, with the Notes / Decisions-so-far / Fog body as its markdown description. The body holds the effort brief (destination, pipeline and taxonomy diagrams, downstream contract) plus links into the GLOSSARY doc, never its contents. Create it with `clickup task create ... --tags wayfinder:map`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
-- **Child ticket**: a task created as a ClickUp subtask of the map (`--parent <map-id>`). Tags: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). The body is the question.
+ClickUp has native **task types** in addition to tags. Set the task type at creation with `--type <id>` (works on `task create`, `task edit`, and `--from-file`) so the map and its tickets are visually distinguishable in ClickUp views. Task type IDs are **workspace-specific**: discover them with `clickup api team/<workspace-id>/custom_item` (the workspace ID is in `clickup auth status`; `0` is the built-in `task` type). Check the configured list's workspace before creating, and record the resolved IDs in `docs/agents/issue-tracker.md` for the repo.
+
+Suggested mapping from wayfinder ticket type to ClickUp task type (adjust to the workspace's available types):
+
+| wayfinder type | ClickUp task type |
+| -------------- | ----------------- |
+| `map`          | Map               |
+| `research`     | Research          |
+| `prototype`    | prototype         |
+| `grilling`     | Feedback          |
+| `task`         | task (`0`)        |
+
+- **Map**: a single task in the configured list tagged `wayfinder:map` and created with the workspace's map task type (`--type <map-type-id>`), with the Notes / Decisions-so-far / Fog body as its markdown description. The body holds the effort brief (destination, pipeline and taxonomy diagrams, downstream contract) plus links into the GLOSSARY doc, never its contents. Create it with `clickup task create ... --tags wayfinder:map --type <map-type-id>`. Create any missing `wayfinder:*` tags as in **Triage roles are tags**.
+- **Child ticket**: a task created as a ClickUp subtask of the map (`--parent <map-id>`). Tags: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Task type: the workspace's type for that wayfinder type per the mapping above (`--type <type-id>`). The body is the question.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's subtasks with `clickup task view <map-id> --recursive --json --jq '.subtasks[]?'`, then bulk-view their IDs for full status, tags, assignees, and dependencies. Keep the open tasks tagged `wayfinder:<type>`, then drop any with an assignee or an open blocker. Use the status test in **Count open blockers**. Start with the first task in that array.
 - **Claim**: `clickup task edit <task-id> --assignee <your-user-id>`, the session's first write.
