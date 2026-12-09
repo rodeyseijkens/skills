@@ -73,7 +73,7 @@ General workflow tools, not code-specific.
 
 - **[grill-me](skills/productivity/grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved.
 - **[html-report](skills/productivity/html-report/SKILL.md)**: Render a plan as a single self-contained HTML report (Tailwind + Mermaid from CDNs, no build step).
-- **[handoff](skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff document for another agent to pick up.
+- **[handoff](skills/productivity/handoff/SKILL.md)**: Compact the current conversation into a handoff and continue the work in a T3 thread in the target project.
 - **[teach](skills/productivity/teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
 - **[todo](skills/productivity/todo/SKILL.md)**: Queue an item into the agent's todo list: preempts the running task when urgent enough, otherwise slots it in by priority.
 - **[to-questionnaire](skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can.
