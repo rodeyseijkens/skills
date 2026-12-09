@@ -12,7 +12,6 @@ metadata:
       alignment:
         date: "2026-12-05"
         commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
-        note: "Local adaptation 2026-12-09: handoffs land in a new session in the target project when the harness supports it; diverges from upstream."
 ---
 
 Write a handoff so a fresh agent can continue the work. If the harness can start a session in another project, launch it there. Otherwise write a temp-dir document. T3 Code specifics are marked inline.
