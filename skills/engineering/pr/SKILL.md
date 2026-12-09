@@ -173,25 +173,16 @@ the diff.
 
 Concrete evidence that the change works. Show a before and after.
 
-"Screenshots impossible" is the cue to run the local-capture route in
-[`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md) (dev server, base-branch checkout,
-headless Chrome or Playwright, local auth bypass), not a reason to skip
-evidence. State why each attempt failed before the body may say so.
-
-Checklist for the Evidence step:
-
-- [ ] Every visible change has a before and an after capture (or output for
-      non-visual changes).
-- [ ] Before image comes from the base at the same size and URL as the after
-      image, and visibly reproduces the reported symptom. If the base looks
-      correct, the viewport or fixture is wrong, not the evidence.
-- [ ] Capture-only edits (auth bypass, `assetPrefix`, `devIndicators`,
-      fixtures) are reverted; `git status` shows only the intended change.
-- [ ] Capture-only bypasses are labeled in the PR body; auth is weakened
-      nowhere beyond the local capture.
-- [ ] No secrets or personal data in any frame.
-- [ ] If any item above failed, the body lists each attempt and the exact
-      blocker, and the user was asked before shipping.
+"Screenshots impossible" is a claim to earn, not a default. Before the body may
+say so, the agent attempts the local route (dev server, base-branch checkout,
+headless browser, auth bypassed locally for the capture only) and states why
+each attempt failed. The before shot must reproduce the reported symptom; if
+the base looks correct at the chosen size, the size or fixture is wrong, not
+the evidence. Capture-only edits stay out of the diff: revert them and verify
+`git status` shows only the intended change before pushing. Auth is weakened
+nowhere beyond the local capture, and the bypass is labeled in the PR body.
+If capture truly fails, the body names the attempts and the exact blocker, and
+the user is asked before shipping.
 
 Pick the medium by what a reviewer would otherwise have to run the branch to
 see:
@@ -211,8 +202,9 @@ How to capture the files and reference them in the body is in
 [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff changes
 anything visible.
 
-Done when the checklist above is fully checked, or the body names each capture
-attempt and its exact blocker and the user has been asked.
+Done when every visible change has a before and after image or recording in the
+body, or the body names each capture attempt and its exact blocker and the user
+has been asked.
 
 ### Merge Danger
 
