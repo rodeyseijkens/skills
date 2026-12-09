@@ -173,14 +173,12 @@ the diff.
 
 Concrete evidence that the change works. Show a before and after.
 
-Attempt the local route first (dev server, base-branch checkout, headless
-browser, auth bypassed locally for the capture only). The before shot must
-reproduce the reported symptom; if the base looks correct at the chosen size,
-the size or fixture is wrong, not the evidence. Keep capture-only edits out of
-the diff: revert them and verify `git status` before pushing. Relax auth only
-for the local capture and label the bypass in the PR body. If capture fails,
-the body names each attempt and its exact blocker, and the user is asked
-before shipping.
+Attempt the local route first; [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md)
+has it. The before shot must reproduce the reported symptom; if the base looks
+correct at the chosen size, the size or fixture is wrong, not the evidence.
+Keep every bypass local, keep capture-only edits out of the diff, and label the
+bypass in the PR body. If capture fails, the body names each attempt and its
+exact blocker, and the user is asked before shipping.
 
 Pick the medium by what a reviewer would otherwise have to run the branch to
 see:

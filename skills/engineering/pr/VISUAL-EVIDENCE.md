@@ -14,10 +14,9 @@ Keep every capture in your scratch directory, named `before.png`, `after.png`,
   pair lines up. Remove the worktree when done. A bug fix's before is the bug.
 - **Tools**: use the capture tool the session already has: browser or
   computer-use tools, Playwright (`page.screenshot`, `recordVideo`), or a
-  desktop skill. When none of those can capture the screen (no attached
-  browser, auth-gated route, remote-only environment), capture locally as
-  below. Only when that also fails may you write the one-line reason in the
-  Evidence section.
+  desktop skill. When none of those can capture the screen, capture locally
+  as below. When that also fails, the Evidence section names each attempt and
+  its exact blocker, and the user is asked before shipping.
 - **Frame** the change: crop to the window or region that changed, at a size a
   reviewer can read without zooming. Check every frame for secrets, personal
   data, and unrelated windows before it leaves the machine.
@@ -27,21 +26,21 @@ Keep each file under 10 MB, GitHub's attachment limit. GitHub plays `.mp4`,
 conversion. Trim a recording to the few seconds that show the change.
 
 Done when every visible change has a before and an after file, each checked for
-private details, or a one-line reason it could not be captured.
+private details, or the Evidence section names each capture attempt and its
+exact blocker and the user has been asked.
 
 ## When the capture stalls
 
-When no browser tool can reach the page (auth wall, no attached browser,
-remote-only environment), capture locally instead: run the app, relax the
-guard on the gated page for the capture only, and fix whatever the local
-environment needs to render faithfully. Shoot before (base branch) and after
-(branch head) with whatever scripted or headless browser the environment
-offers. Pick a size and fixture where the bug actually reproduces. Revert
-every capture-only edit and verify `git status` before pushing; label the
-bypass in the PR body. Relax the guard only for the local capture.
+When no browser tool can reach the page (gated route, no attached browser,
+remote-only environment), capture locally: run the app, bypass the gate for
+the capture only, and fix whatever the local environment needs to render
+faithfully. Shoot before (base branch) and after (branch head) with whatever
+scripted or headless browser the environment offers. Pick a size and fixture
+where the bug actually reproduces. Revert every capture-only edit and verify
+`git status` before pushing; label the bypass in the PR body.
 
-If capture still fails, the Evidence section names each attempt and its exact
-blocker, and the user is asked before the PR ships.
+If capture still fails, name each attempt and its exact blocker in the
+Evidence section, and ask the user before the PR ships.
 
 ## Reference
 
