@@ -32,14 +32,13 @@ private details, or a one-line reason it could not be captured.
 ## When the capture stalls
 
 When no browser tool can reach the page (auth wall, no attached browser,
-remote-only environment), capture locally instead: run the app locally, reach the
-gated page by temporarily relaxing whatever guards it for the capture only,
-and fix whatever the local environment needs to render faithfully. Shoot
-before (base branch) and after (branch head) with whatever headless or
-scripted browser the environment offers. Pick a size and fixture where the
-bug actually reproduces. Revert every capture-only edit and verify `git status`
-before pushing; label the bypass in the PR body. Keep the guard relaxed
-nowhere beyond the local capture.
+remote-only environment), capture locally instead: run the app, relax the
+guard on the gated page for the capture only, and fix whatever the local
+environment needs to render faithfully. Shoot before (base branch) and after
+(branch head) with whatever scripted or headless browser the environment
+offers. Pick a size and fixture where the bug actually reproduces. Revert
+every capture-only edit and verify `git status` before pushing; label the
+bypass in the PR body. Relax the guard only for the local capture.
 
 If capture still fails, the Evidence section names each attempt and its exact
 blocker, and the user is asked before the PR ships.
