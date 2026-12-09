@@ -33,14 +33,12 @@ exact blocker and the user has been asked.
 
 When no browser tool can reach the page (gated route, no attached browser,
 remote-only environment), capture locally: run the app, bypass the gate for
-the capture only, and fix whatever the local environment needs to render
-faithfully. Shoot before (base branch) and after (branch head) with whatever
+the capture only (an auth bypass is the common case), and fix whatever the
+local environment needs to render faithfully. Shoot before (base branch) and after (branch head) with whatever
 scripted or headless browser the environment offers. Pick a size and fixture
 where the bug actually reproduces. Revert every capture-only edit and verify
 `git status` before pushing; label the bypass in the PR body.
 
-If capture still fails, name each attempt and its exact blocker in the
-Evidence section, and ask the user before the PR ships.
 
 ## Reference
 
