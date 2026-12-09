@@ -173,16 +173,14 @@ the diff.
 
 Concrete evidence that the change works. Show a before and after.
 
-"Screenshots impossible" is a claim to earn, not a default. Before the body may
-say so, the agent attempts the local route (dev server, base-branch checkout,
-headless browser, auth bypassed locally for the capture only) and states why
-each attempt failed. The before shot must reproduce the reported symptom; if
-the base looks correct at the chosen size, the size or fixture is wrong, not
-the evidence. Capture-only edits stay out of the diff: revert them and verify
-`git status` shows only the intended change before pushing. Auth is weakened
-nowhere beyond the local capture, and the bypass is labeled in the PR body.
-If capture truly fails, the body names the attempts and the exact blocker, and
-the user is asked before shipping.
+Attempt the local route first (dev server, base-branch checkout, headless
+browser, auth bypassed locally for the capture only). The before shot must
+reproduce the reported symptom; if the base looks correct at the chosen size,
+the size or fixture is wrong, not the evidence. Keep capture-only edits out of
+the diff: revert them and verify `git status` before pushing. Relax auth only
+for the local capture and label the bypass in the PR body. If capture fails,
+the body names each attempt and its exact blocker, and the user is asked
+before shipping.
 
 Pick the medium by what a reviewer would otherwise have to run the branch to
 see:
