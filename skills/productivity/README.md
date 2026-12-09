@@ -7,7 +7,7 @@ General workflow tools, not code-specific.
 Reachable only when you type them (`disable-model-invocation: true`).
 
 - **[grill-me](./grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.
-- **[handoff](./handoff/SKILL.md)**: Compact the current conversation into a handoff and continue the work in a T3 thread in the target project.
+- **[handoff](./handoff/SKILL.md)**: Compact the current conversation into a handoff and continue the work in a fresh session in the target project.
 - **[html-report](./html-report/SKILL.md)**: Turn a plan into a visual HTML report.
 - **[teach](./teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
 - **[todo](./todo/SKILL.md)**: Queue an item into the agent's todo list; it preempts the running task when urgent enough, otherwise slots it in by priority.
