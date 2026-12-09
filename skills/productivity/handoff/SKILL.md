@@ -26,8 +26,8 @@ Write a handoff so a fresh agent can continue the work. When the harness can sta
 2. **Write the handoff document** (rules below). A standalone doc is only needed when it is still useful after the new session is launched (for example when the user wants a file to keep, or the new session cannot read it); otherwise skip the file and carry the summary in the launch prompt.
 3. **Launch the new session** in the resolved project. Title it after the handoff's focus. The first prompt must summarize the handoff or reference the doc by absolute path.
    - T3 Code: `t3_thread_launch` with the resolved `projectId`; the first prompt goes in `message`.
-   - If the harness has no session-launch capability, write the doc to the temp dir and tell the user why no session was launched.
-4. **Report the new session's link** back to the user.
+   - If the harness has no session-launch capability, or the launch fails, write the doc to the temp dir and tell the user why no session was launched.
+4. **Report the new session's link** back to the user (or its ID if the harness returns no link).
    - T3 Code: use the `link` from the launch result, or the thread ID if no link is returned.
 
 ## Handoff document
