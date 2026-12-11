@@ -5,7 +5,7 @@ description: >
   while keeping the technical substance. Supports intensity levels: lite, full (default), ultra,
   wenyan-lite, wenyan-full, wenyan-ultra.
   Use when user says "caveman mode", "talk like caveman", "use caveman", "less tokens",
-  "be brief", or invokes /caveman. Also auto-triggers when token efficiency is requested.
+  "be brief", or invokes /caveman.
 disable-model-invocation: true
 metadata:
   credits:
