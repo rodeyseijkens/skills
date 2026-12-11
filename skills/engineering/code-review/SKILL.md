@@ -81,14 +81,14 @@ Issue both sub-agent calls together, in the foreground, and aggregate the report
 - Both diff commands and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - Any dismissed findings, with an instruction not to re-raise them.
-- The brief: "For each relevant file or hunk, report (a) every place the diff violates a documented standard, citing the standard file and rule, and (b) any baseline smell, naming it and quoting the hunk. Label each finding hard or soft. A documented-standard breach can be hard. A baseline smell is always soft. A documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "For each relevant file or hunk, report (a) every place the diff violates a documented standard, citing the standard file and rule, and (b) any baseline smell, naming it and quoting the hunk. Label each finding hard or soft. A documented-standard breach can be hard. A baseline smell is always soft. A documented repo standard overrides the baseline. Skip anything tooling enforces. Report every finding, each as briefly as its evidence allows, with no preamble."
 
 **Spec sub-agent prompt** should include:
 
 - Both diff commands and the commit list.
 - The path or fetched contents of the spec.
 - Any dismissed findings, with an instruction not to re-raise them.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Label each finding hard or soft. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Label each finding hard or soft. Quote the spec line for each finding. Report every finding, each as briefly as its evidence allows, with no preamble."
 
 ### 5. Aggregate
 
