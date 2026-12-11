@@ -47,22 +47,22 @@ Emit the plan as follows:
 3. **`chore: update lockfile`**
    - **Partial** · `pnpm-lock.yaml`
 
-**Always present the full plan in your reply first.** Print the plan exactly as above, then and only then use the `question` tool to request approval. Never call `question` or start executing before the plan is visible in the conversation; ambiguity here means rollback risk.
+**Always present the full plan in your reply first.** Print the plan exactly as above, then and only then use the harness's question tool to request approval. Never ask for approval or start executing before the plan is visible in the conversation; ambiguity here means rollback risk.
 
 ## Approval
 
-Only after the full plan has been presented in the conversation. Use the `question` tool. Offer backup only when the plan has a `Partial` commit. Mark the recommended option "(Recommended)" and set it as the question's `default`, phrased so "yes" accepts it.
+Only after the full plan has been presented in the conversation. Use the harness's question tool. Offer backup only when the plan has a `Partial` commit. List the recommended option first, mark it "(Recommended)", and phrase the question so "yes" accepts it.
 
 - **Partial commits present**: offer **Approve: with backup** (Recommended) and **Approve: no backup**.
 - **No partial commits**: offer **Approve** (Recommended) alone; whole-file commits are recoverable from the commits themselves.
 
-**Pre-approved**: when a calling workflow (such as `full-stop` or `full-send`) grants commit approval, print the plan, skip the `question` tool, and execute as **Approve: no backup**. Resolve Ambiguities yourself and list each decision in that workflow's report.
+**Pre-approved**: when a calling workflow (such as `full-stop` or `full-send`) grants commit approval, print the plan, skip the approval question, and execute as **Approve: no backup**. Resolve Ambiguities yourself and list each decision in that workflow's report.
 
 **Approve: with backup** stashes the working tree (`git stash push -u -m "backup-before-atomic-commit"`), then `git stash apply` restores it, leaving the stash as a recovery net.
 
 ## Execution
 
-0. **Plan approved**: the plan was already listed out in the conversation and accepted via the `question` tool, or pre-approved (see Approval). Never execute against an unshown or unapproved plan.
+0. **Plan approved**: the plan was already listed out in the conversation and accepted through the harness's question tool, or pre-approved (see Approval). Never execute against an unshown or unapproved plan.
 1. **Back up**: already done when "Approve: with backup" was chosen (see Approval).
 2. **Unstage all**: `git restore --staged .` (clean staging slate).
 3. **Commit in order**: for each group: `git add` for whole files; for partials, write the group's hunks to a patch file and stage it with `git apply --cached <patch>` (no interactive prompts), then `git commit -m "<message>"`.
