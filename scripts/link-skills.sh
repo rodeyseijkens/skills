@@ -4,26 +4,42 @@ set -euo pipefail
 # Dev-only script for maintainers of this repo, not a supported installer.
 #
 # Links the repository's skills into every agent config directory in $HOME.
-# Two kinds exist, each handled in its own way:
+# Two kinds of target exist, each handled in its own way:
 #
 #   Claude Code (`.claude*`, e.g. .claude, .claude_work)
 #     Per-skill symlinks into <dir>/skills, so a config dir can mix linked
-#     repo skills with skills it syncs itself (its `synced/` subfolder is
-#     never touched). A `git pull` is all that's needed to stay up to date.
+#     repo skills with skills it syncs itself. The config dir's own `synced/`
+#     subfolder is never created, modified or removed. Pre-existing real
+#     directories in <dir>/skills are never deleted; they are skipped with a
+#     warning.
 #
 #   Agent Skills compatible harnesses (`.agents*`, e.g. .agents)
-#     <dir>/skills is a single symlink to the repo's skills/ tree.
+#     <dir>/skills is a single symlink to the MAIN checkout's skills/ tree
+#     (always the main checkout, never a worktree).
 #
+# Per-skill symlinks for .claude* dirs point at the checkout this script runs
+# from: running it from a worktree points the links at that worktree; run it
+# from the main checkout to point them back.
+#
+# The repo's own gitignored synced/ bundle (org-provisioned skills kept
+# machine-locally) is linked like any other skill; names are flattened into
+# <dir>/skills/<name>, last write wins.
 # By default every `.claude*` and `.agents*` directory in $HOME is a target.
 # Pass `--sync=.claude,.claude_work` to sync only specific ones (names are
-# taken relative to $HOME; absolute paths also work).
-#
-# Running from a worktree points the links at that worktree; run it from the
-# main checkout to point them back.
+# taken relative to $HOME; absolute paths also work). Named targets must
+# already exist; unknown or missing targets are a hard error, never created.
+# If neither kind of directory exists, ~/.claude and ~/.agents are created.
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+if ! COMMON_DIR="$(git -C "$HERE" rev-parse --path-format=absolute --git-common-dir)"; then
+  echo "error: $HERE is not inside a git repository" >&2
+  exit 1
+fi
 # The main checkout, even when this runs from a worktree.
-MAIN="$(dirname "$(git -C "$REPO" rev-parse --path-format=absolute --git-common-dir)")"
+MAIN="$(cd "$(dirname "$COMMON_DIR")" && pwd -P)"
+HERE="$(cd "$HERE" && pwd -P)"
+
+[ -d "$HERE/skills" ] || { echo "error: $HERE/skills not found" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
@@ -38,11 +54,12 @@ EOF
 }
 
 SYNC_SPEC=""
+SYNC_GIVEN=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --sync=*) SYNC_SPEC="${1#--sync=}"; shift ;;
+    --sync=*) SYNC_SPEC="${1#--sync=}"; SYNC_GIVEN=1; shift ;;
     --sync)   [ $# -ge 2 ] || { echo "error: --sync requires a value, e.g. --sync=.claude,.claude_work" >&2; exit 2; }
-              SYNC_SPEC="$2"; shift 2 ;;
+              SYNC_SPEC="$2"; SYNC_GIVEN=1; shift 2 ;;
     -h|--help) usage; exit 0 ;;
     *) echo "error: unknown argument: $1 (see --help)" >&2; exit 2 ;;
   esac
@@ -52,6 +69,11 @@ CLAUDE_DESTS=()
 AGENTS_DIRS=()
 add_target() {
   local path="$1" name
+  if [ ! -d "$path" ]; then
+    echo "error: --sync target '$path' does not exist or is not a directory" >&2
+    exit 2
+  fi
+  path="$(cd "$path" && pwd -P)"
   name="$(basename "$path")"
   case "$name" in
     .claude*) CLAUDE_DESTS+=("$path/skills") ;;
@@ -60,20 +82,25 @@ add_target() {
   esac
 }
 
-if [ -n "$SYNC_SPEC" ]; then
+if [ "$SYNC_GIVEN" -eq 1 ]; then
+  # Trim only leading/trailing whitespace per entry; interior spaces are kept.
+  entries=()
+  parts=()
   IFS=',' read -ra parts <<< "$SYNC_SPEC"
-  for p in "${parts[@]}"; do
-    p="$(printf '%s' "$p" | tr -d '[:space:]')"
-    [ -z "$p" ] && continue
+  for p in ${parts[@]+"${parts[@]}"}; do
+    p="$(printf '%s' "$p" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+    [ -n "$p" ] && entries+=("$p")
+  done
+  if [ ${#entries[@]} -eq 0 ]; then
+    echo "error: --sync given but empty (e.g. --sync=.claude,.claude_work)" >&2
+    exit 2
+  fi
+  for p in "${entries[@]}"; do
     case "$p" in
       /*) add_target "$p" ;;
       *)  add_target "$HOME/$p" ;;
     esac
   done
-  if [ ${#CLAUDE_DESTS[@]} -eq 0 ] && [ ${#AGENTS_DIRS[@]} -eq 0 ]; then
-    echo "error: --sync given but no usable entries in '$SYNC_SPEC'" >&2
-    exit 2
-  fi
 else
   # Auto-detect: every .claude* and .agents* directory in $HOME.
   # Files (e.g. the ~/.claude.json login file) are skipped by -d.
@@ -81,10 +108,28 @@ else
     [ -d "$d" ] || continue
     add_target "$d"
   done
-  # Nothing detected: keep the historic defaults.
-  [ ${#CLAUDE_DESTS[@]} -eq 0 ] && CLAUDE_DESTS=("$HOME/.claude/skills")
-  [ ${#AGENTS_DIRS[@]} -eq 0 ] && AGENTS_DIRS=("$HOME/.agents")
+  # Nothing detected at all: keep the historic defaults.
+  if [ ${#CLAUDE_DESTS[@]} -eq 0 ] && [ ${#AGENTS_DIRS[@]} -eq 0 ]; then
+    CLAUDE_DESTS=("$HOME/.claude/skills")
+    AGENTS_DIRS=("$HOME/.agents")
+  fi
 fi
+
+# Validate everything before touching anything: a <dir>/skills symlink that
+# resolves into this repo would make the per-skill links point back into the
+# repo, polluting the working copy. Covers both the running checkout and the
+# main checkout (this script may run from a worktree).
+for DEST in "${CLAUDE_DESTS[@]+"${CLAUDE_DESTS[@]}"}"; do
+  [ -L "$DEST" ] || continue
+  resolved="$(readlink -f "$DEST")"
+  case "$resolved" in
+    "$HERE"|"$HERE"/*|"$MAIN"|"$MAIN"/*)
+      echo "error: $DEST is a symlink into this repo ($resolved)." >&2
+      echo "Remove it (rm \"$DEST\") and re-run; the script will recreate it as a real dir." >&2
+      exit 1
+      ;;
+  esac
+done
 
 # --- .agents* dirs: point <dir>/skills at the repo's skills/ tree ----------
 if [ ${#AGENTS_DIRS[@]} -gt 0 ]; then
@@ -94,6 +139,9 @@ for dir in "${AGENTS_DIRS[@]}"; do
     resolved="$(readlink -f "$link")"
     if [ "$resolved" = "$MAIN/skills" ]; then
       echo "ok $link -> $MAIN/skills"
+    elif [ "$resolved" = "$MAIN" ]; then
+      echo "warning: $link points at the repo root, not $MAIN/skills." >&2
+      echo "  fix with: rm \"$link\" && re-run this script" >&2
     else
       echo "warning: $link points to $resolved, not $MAIN/skills; leaving it." >&2
     fi
@@ -108,45 +156,31 @@ done
 fi
 
 # --- .claude* dirs: per-skill symlinks into <dir>/skills --------------------
-# Collect the repo's skills once, link into every destination. `deprecated/`
-# is retired, so it is skipped. `in-progress/` and `misc/` are linked.
-names=()
+# deprecated/ is retired, so it is skipped. in-progress/ and misc/ are linked.
 srcs=()
 while IFS= read -r -d '' skill_md; do
-  src="$(dirname "$skill_md")"
-  names+=("$(basename "$src")")
-  srcs+=("$src")
-done < <(find "$REPO/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0)
+  srcs+=("$(dirname "$skill_md")")
+done < <(find "$HERE/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0)
+if [ ${#srcs[@]} -eq 0 ]; then
+  echo "error: no SKILL.md found under $HERE/skills" >&2
+  exit 1
+fi
 
 if [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
-for DEST in "${CLAUDE_DESTS[@]}"; do
-  # If $DEST is a symlink that resolves into this repo, we'd end up writing the
-  # per-skill symlinks back into the repo's own skills/ tree. Detect and bail
-  # out instead of polluting the working copy.
-  if [ -L "$DEST" ]; then
-    resolved="$(readlink -f "$DEST")"
-    case "$resolved" in
-      "$REPO"|"$REPO"/*)
-        echo "error: $DEST is a symlink into this repo ($resolved)." >&2
-        echo "Remove it (rm \"$DEST\") and re-run; the script will recreate it as a real dir." >&2
-        exit 1
-        ;;
-    esac
-  fi
+  for DEST in "${CLAUDE_DESTS[@]}"; do
+    mkdir -p "$DEST"
 
-  mkdir -p "$DEST"
+    for src in "${srcs[@]}"; do
+      name="$(basename "$src")"
+      target="$DEST/$name"
 
-  for i in "${!names[@]}"; do
-    name="${names[$i]}"
-    src="${srcs[$i]}"
-    target="$DEST/$name"
+      if [ -e "$target" ] && [ ! -L "$target" ]; then
+        echo "warning: $target exists and is not a symlink; leaving it." >&2
+        continue
+      fi
 
-    if [ -e "$target" ] && [ ! -L "$target" ]; then
-      rm -rf "$target"
-    fi
-
-    ln -sfn "$src" "$target"
-    echo "linked $name -> $src ($DEST)"
+      ln -sfn "$src" "$target"
+      echo "linked $name -> $src ($DEST)"
+    done
   done
-done
 fi
