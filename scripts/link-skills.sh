@@ -29,6 +29,13 @@ set -euo pipefail
 # taken relative to $HOME; absolute paths also work). Named targets must
 # already exist; unknown or missing targets are a hard error, never created.
 # If neither kind of directory exists, ~/.claude and ~/.agents are created.
+#
+# --hook also installs scripts/hooks/link-agent-skills.sh into every targeted
+# .claude* dir as <dir>/hooks/link-agent-skills.sh and registers it as a
+# SessionStart hook in <dir>/settings.json (created if missing; other
+# settings and hooks are kept). At each session start that hook re-links
+# ~/.agents/skills into the config dir, so links point at the main checkout
+# again even after this script ran from a worktree. Needs jq.
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 if ! COMMON_DIR="$(git -C "$HERE" rev-parse --path-format=absolute --git-common-dir)"; then
@@ -43,23 +50,27 @@ HERE="$(cd "$HERE" && pwd -P)"
 
 usage() {
   cat <<'EOF'
-Usage: link-skills.sh [--sync=DIR[,DIR...]]
+Usage: link-skills.sh [--sync=DIR[,DIR...]] [--hook]
 
   --sync   Comma-separated config dirs to sync (e.g. --sync=.claude,.claude_work,.agents).
            Relative names are taken under $HOME; absolute paths work too.
            Names must start with .claude or .agents.
            Default: every .claude* and .agents* directory in $HOME.
+  --hook   Also install the link-agent-skills SessionStart hook into each
+           targeted .claude* dir (hooks/ and settings.json). Needs jq.
   -h, --help  Show this help.
 EOF
 }
 
 SYNC_SPEC=""
 SYNC_GIVEN=0
+HOOK=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --sync=*) SYNC_SPEC="${1#--sync=}"; SYNC_GIVEN=1; shift ;;
     --sync)   [ $# -ge 2 ] || { echo "error: --sync requires a value, e.g. --sync=.claude,.claude_work" >&2; exit 2; }
               SYNC_SPEC="$2"; SYNC_GIVEN=1; shift 2 ;;
+    --hook)   HOOK=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "error: unknown argument: $1 (see --help)" >&2; exit 2 ;;
   esac
@@ -131,6 +142,20 @@ for DEST in "${CLAUDE_DESTS[@]+"${CLAUDE_DESTS[@]}"}"; do
   esac
 done
 
+HOOK_NAME="link-agent-skills.sh"
+HOOK_SRC="$HERE/scripts/hooks/$HOOK_NAME"
+if [ "$HOOK" -eq 1 ]; then
+  command -v jq >/dev/null || { echo "error: --hook needs jq" >&2; exit 1; }
+  [ -f "$HOOK_SRC" ] || { echo "error: $HOOK_SRC not found" >&2; exit 1; }
+  for DEST in "${CLAUDE_DESTS[@]+"${CLAUDE_DESTS[@]}"}"; do
+    settings="$(dirname "$DEST")/settings.json"
+    if [ -e "$settings" ] && ! jq empty "$settings" 2>/dev/null; then
+      echo "error: $settings is not valid JSON; fix it before using --hook" >&2
+      exit 1
+    fi
+  done
+fi
+
 # --- .agents* dirs: point <dir>/skills at the repo's skills/ tree ----------
 if [ ${#AGENTS_DIRS[@]} -gt 0 ]; then
 for dir in "${AGENTS_DIRS[@]}"; do
@@ -182,5 +207,44 @@ if [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
       ln -sfn "$src" "$target"
       echo "linked $name -> $src ($DEST)"
     done
+  done
+fi
+
+# --- --hook: install the SessionStart hook into each .claude* dir ----------
+if [ "$HOOK" -eq 1 ] && [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
+  for DEST in "${CLAUDE_DESTS[@]}"; do
+    dir="$(dirname "$DEST")"
+    hook="$dir/hooks/$HOOK_NAME"
+    settings="$dir/settings.json"
+
+    if [ -f "$hook" ] && cmp -s "$HOOK_SRC" "$hook"; then
+      echo "ok $hook"
+    else
+      mkdir -p "$dir/hooks"
+      cp "$HOOK_SRC" "$hook"
+      chmod 755 "$hook"
+      echo "installed $hook"
+    fi
+
+    # Spell the command with a literal $HOME when possible, like a
+    # hand-written settings.json would.
+    case "$hook" in
+      "$HOME"/*) cmd="\"\$HOME/${hook#"$HOME"/}\"" ;;
+      *)         cmd="\"$hook\"" ;;
+    esac
+
+    [ -e "$settings" ] || echo '{}' > "$settings"
+    if jq -e --arg cmd "$cmd" \
+        'any(.hooks.SessionStart[]?.hooks[]?; .command == $cmd)' \
+        "$settings" >/dev/null; then
+      echo "ok SessionStart hook in $settings"
+    else
+      updated="$(jq --arg cmd "$cmd" \
+        '.hooks.SessionStart += [{hooks: [{type: "command", command: $cmd}]}]' \
+        "$settings")"
+      # Write in place so a symlinked settings.json stays a symlink.
+      printf '%s\n' "$updated" > "$settings"
+      echo "added SessionStart hook to $settings"
+    fi
   done
 fi
