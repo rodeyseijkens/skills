@@ -64,13 +64,13 @@ EOF
 
 SYNC_SPEC=""
 SYNC_GIVEN=0
-HOOK=0
+INSTALL_HOOK=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --sync=*) SYNC_SPEC="${1#--sync=}"; SYNC_GIVEN=1; shift ;;
     --sync)   [ $# -ge 2 ] || { echo "error: --sync requires a value, e.g. --sync=.claude,.claude_work" >&2; exit 2; }
               SYNC_SPEC="$2"; SYNC_GIVEN=1; shift 2 ;;
-    --hook)   HOOK=1; shift ;;
+    --hook)   INSTALL_HOOK=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "error: unknown argument: $1 (see --help)" >&2; exit 2 ;;
   esac
@@ -144,16 +144,24 @@ done
 
 HOOK_NAME="link-agent-skills.sh"
 HOOK_SRC="$HERE/scripts/hooks/$HOOK_NAME"
-if [ "$HOOK" -eq 1 ]; then
+if [ "$INSTALL_HOOK" -eq 1 ]; then
   command -v jq >/dev/null || { echo "error: --hook needs jq" >&2; exit 1; }
   [ -f "$HOOK_SRC" ] || { echo "error: $HOOK_SRC not found" >&2; exit 1; }
   for DEST in "${CLAUDE_DESTS[@]+"${CLAUDE_DESTS[@]}"}"; do
     settings="$(dirname "$DEST")/settings.json"
-    if [ -e "$settings" ] && ! jq empty "$settings" 2>/dev/null; then
-      echo "error: $settings is not valid JSON; fix it before using --hook" >&2
+    # Same shape the update below relies on, so it cannot fail halfway.
+    if [ -e "$settings" ] && ! jq -e 'type == "object"
+        and ((.hooks // {}) | type == "object")
+        and ((.hooks.SessionStart // []) | type == "array")' \
+        "$settings" >/dev/null 2>&1; then
+      echo "error: $settings is not a JSON object with an array" \
+        "hooks.SessionStart (or is empty); fix it before using --hook" >&2
       exit 1
     fi
   done
+  if [ ${#CLAUDE_DESTS[@]} -eq 0 ]; then
+    echo "warning: --hook given but no .claude* dir is targeted; no hook installed." >&2
+  fi
 fi
 
 # --- .agents* dirs: point <dir>/skills at the repo's skills/ tree ----------
@@ -211,7 +219,7 @@ if [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
 fi
 
 # --- --hook: install the SessionStart hook into each .claude* dir ----------
-if [ "$HOOK" -eq 1 ] && [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
+if [ "$INSTALL_HOOK" -eq 1 ] && [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
   for DEST in "${CLAUDE_DESTS[@]}"; do
     dir="$(dirname "$DEST")"
     hook="$dir/hooks/$HOOK_NAME"
@@ -220,22 +228,28 @@ if [ "$HOOK" -eq 1 ] && [ ${#CLAUDE_DESTS[@]} -gt 0 ]; then
     if [ -f "$hook" ] && cmp -s "$HOOK_SRC" "$hook"; then
       echo "ok $hook"
     else
+      [ -e "$hook" ] && verb="replaced differing" || verb="installed"
       mkdir -p "$dir/hooks"
       cp "$HOOK_SRC" "$hook"
       chmod 755 "$hook"
-      echo "installed $hook"
+      echo "$verb $hook"
     fi
 
-    # Spell the command with a literal $HOME when possible, like a
-    # hand-written settings.json would.
-    case "$hook" in
-      "$HOME"/*) cmd="\"\$HOME/${hook#"$HOME"/}\"" ;;
-      *)         cmd="\"$hook\"" ;;
-    esac
+    # Spell the command with a literal $HOME when the dir is $HOME/<name>
+    # (even through a symlinked $HOME or config dir), like a hand-written
+    # settings.json would.
+    name="$(basename "$dir")"
+    if [ "$(cd "$HOME/$name" 2>/dev/null && pwd -P)" = "$(cd "$dir" && pwd -P)" ]; then
+      cmd="\"\$HOME/$name/hooks/$HOOK_NAME\""
+    else
+      cmd="$(printf '%q' "$hook")"
+    fi
 
     [ -e "$settings" ] || echo '{}' > "$settings"
-    if jq -e --arg cmd "$cmd" \
-        'any(.hooks.SessionStart[]?.hooks[]?; .command == $cmd)' \
+    # Any existing entry that runs this hook counts, however it is spelled.
+    if jq -e --arg tail "/hooks/$HOOK_NAME" \
+        'any(.hooks.SessionStart[]?.hooks[]?;
+             (.command // "") | endswith($tail) or endswith($tail + "\""))' \
         "$settings" >/dev/null; then
       echo "ok SessionStart hook in $settings"
     else
