@@ -151,11 +151,11 @@ if [ "$INSTALL_HOOK" -eq 1 ]; then
     settings="$(dirname "$DEST")/settings.json"
     # Same shape the update below relies on, so it cannot fail halfway.
     if [ -e "$settings" ] && ! jq -e 'type == "object"
-        and ((.hooks // {}) | type == "object")
-        and ((.hooks.SessionStart // []) | type == "array")' \
+        and (.hooks | . == null or type == "object")
+        and (.hooks.SessionStart | . == null or type == "array")' \
         "$settings" >/dev/null 2>&1; then
-      echo "error: $settings is not a JSON object with an array" \
-        "hooks.SessionStart (or is empty); fix it before using --hook" >&2
+      echo "error: $settings is empty, not valid JSON, or not an object whose" \
+        "hooks.SessionStart is an array; fix it before using --hook" >&2
       exit 1
     fi
   done
