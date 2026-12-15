@@ -18,15 +18,15 @@ Write a handoff so a fresh agent can continue the work. If this harness can open
 
 ## Steps
 
-1. **Pick the route.**
-   - **New session.** Use this route when the harness can start a thread or session and give it a first prompt.
-   - **File.** Use this route when the harness cannot do that for the target project or cannot reach the recipient, such as a colleague on another machine.
-2. **Resolve the target project.** It can be the current project or another one.
+1. **Resolve the target project.** It can be the current project or another one.
    - If the user named it or the context makes it unambiguous, use it without asking.
    - Otherwise list the projects the harness knows about. Ask with the harness's question tool and offer the plausible ones. If the harness cannot list projects, ask the user to name one. Never assume the current project.
-3. **Resolve the checkout**, on the new session route only. If the next session needs your uncommitted edits, launch it in the checkout you are using now. If it cannot run there, say in the handoff which edits are missing and where they are.
+2. **Pick the route.**
+   - **New session.** Use this route when the harness can start a thread or session and give it a first prompt.
+   - **File.** Use this route when the harness cannot do that for the target project or cannot reach the recipient, such as a colleague on another machine.
+3. **Resolve the checkout.** If the next session needs uncommitted edits or unmerged commits from the checkout you are using now, launch it there. If you cannot, say in the handoff which changes it needs and where they are.
 4. **Write and deliver the handoff**, following the rules below.
-   - **New session.** Launch it in the target project with the full handoff text as the first prompt. Title it after the handoff's focus. If the launch fails, use the file route.
+   - **New session.** Launch it in the target project with the full handoff text as the first prompt. Title it after the handoff's focus. If the launch still fails after a retry, use the file route.
    - **File.** Save it to the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), not the workspace.
 5. **Report to the user.** For a new session, give its link, or its ID if the harness has no links. For a file, give its absolute path and say why you did not launch a session.
 
