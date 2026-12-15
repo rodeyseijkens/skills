@@ -10,7 +10,7 @@ The **phase boundary** is the gap between two phases, and it is the only place t
 | ------------ | --------------------------------------------------------------- |
 | **Continue** | Stay in the session. No context switch at all.                    |
 | **`/clear`** | Empty the context window and start from nothing.                  |
-| **`/handoff`** | Write a portable markdown file and seed a session anywhere with it. |
+| **`/handoff`** | Seed a new session anywhere with a summary, launched directly or through a markdown file. |
 | **Subagent** | Send the task to its own context window and get a report back.     |
 | **`/compact`** | Compress this context and seed a fresh session with the summary.  |
 
@@ -31,7 +31,7 @@ The cost of getting this wrong is one-way. Clear a *relevant* context and you lo
 - sending the work to a **colleague**,
 - or forking a side task you found **mid-phase** without derailing what you're doing.
 
-That list is the whole clause. What `/handoff` buys is **portability**: a file that travels. If nothing is travelling, you don't need it.
+That list is the whole clause. What `/handoff` buys is **portability**: a summary that travels, as the first prompt of a new session or as a file. If nothing is travelling, you don't need it.
 
 **4. Can the task be done AFK?** Is it scoped tightly enough to run with you away from the keyboard, no steering? Then send it to a **subagent** and leave this session untouched. Automated review is the standard case: the agent reads the diff and reports, and you aren't needed while it does.
 

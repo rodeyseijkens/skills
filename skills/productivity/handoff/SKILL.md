@@ -14,26 +14,40 @@ metadata:
         commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
 ---
 
-Write a handoff so a fresh agent can continue the work. If this harness can start a session in another project, launch it there. Otherwise write a temp-dir document.
+Write a handoff so a fresh agent can continue the work. If this harness can open a new thread or session with a first prompt, the handoff is that prompt and you write no file. Otherwise the handoff is a markdown file.
 
-## Decision rule
+## Steps
 
-1. **Resolve the target project** before writing or launching anything:
-   - User named the project, or it is unambiguous from context: use it, do not ask.
-   - Otherwise list the projects the harness knows about, if it can. Ask via the harness's question tool, offering the plausible ones as candidates. If the harness cannot list projects, ask the user to name one. Never guess from the current project.
-2. **Write the handoff document** (rules below). Only write the file if it stays useful after launch, for example the user wants it kept or the new session cannot read it. Otherwise skip the file and carry the summary in the launch prompt.
-3. **Launch the session** in the resolved project, using whatever the harness provides for starting a session in another project. The handoff goes in as the first prompt: the summary, or the doc by absolute path. Title the session after the handoff's focus.
-   - If the harness cannot start a session in another project, or cannot take an initial prompt, write the doc to the temp dir and tell the user why no session was launched.
-4. **Report the new session** to the user: its link if the harness gives one, else its ID, else the doc path.
+1. **Resolve the target project.** It can be the current project or another one.
+   - If the user named it or the context makes it unambiguous, use it without asking.
+   - Otherwise list the projects the harness knows about. Ask with the harness's question tool and offer the plausible ones. If the harness cannot list projects, ask the user to name one. Never assume the current project.
+2. **Pick the route.**
+   - **New session.** Use this route when the harness can start a thread or session and give it a first prompt.
+   - **File.** Use this route when the harness cannot do that for the target project or cannot reach the recipient, such as a colleague on another machine.
+3. **Resolve the checkout.** If the next session needs uncommitted edits or unmerged commits from the checkout you are using now, launch it there. If you cannot, say in the handoff which changes it needs and where they are.
+4. **Write and deliver the handoff**, following the rules below.
+   - **New session.** Launch it in the target project with the full handoff text as the first prompt. Title it after the handoff's focus. If the launch still fails after a retry, use the file route.
+   - **File.** Save it to the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), not the workspace.
+5. **Report to the user.** For a new session, give its link, or its ID if the harness has no links. For a file, give its absolute path and say why you did not launch a session.
 
-## Handoff document
+## Handoff content
 
-When a standalone document is useful, summarize the conversation so a fresh agent can continue the work. Save to the OS temp directory (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows), not the workspace.
+Summarize the conversation so a fresh agent can continue the work.
 
 Include a "suggested skills" section naming which skills the next agent should call the Skill tool for.
 
-Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL.
+Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by absolute path or URL.
 
 Redact secrets and PII: API keys, passwords, personal information.
 
-If the user passed arguments, treat them as the focus of the next session and tailor the doc.
+If the user passed arguments, treat them as the focus of the next session and tailor the handoff.
+
+## T3 Code
+
+T3 Code supports the new session route.
+
+- **Tools.** List projects with `t3_project_list` and launch with `t3_thread_launch`. They may load late, so search for them before you fall back to a file.
+- **Permission.** When the user runs this skill, they are asking for the new top-level thread.
+- **Projects.** The project list is paged. Follow `nextCursor` to the end before you decide a project is missing.
+- **Checkout.** A thread starts in the project's main checkout by default, even when you are in a worktree. A new worktree does not include uncommitted edits. To continue in your current worktree, set `workspaceStrategy` to that existing worktree.
+- **Report.** Give the user the `link` that the launch returns.
