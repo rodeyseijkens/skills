@@ -111,6 +111,14 @@ Curated skills live under `skills/{engineering,productivity,misc,in-progress}/<n
 
 Anything else dropped directly into `skills/` (for example an externally installed skill at `skills/my-skill/`) is treated as a local, uncommitted skill. The repo only tracks the four categories, so those entries are gitignored by default.
 
+## Development
+
+```sh
+pnpm install
+```
+
+`pnpm install` points `core.hooksPath` at `.githooks/`. The pre-commit hook runs `pnpm run check-frontmatter` when a commit stages a `SKILL.md`.
+
 ## License
 
 MIT: see [LICENSE](LICENSE).
