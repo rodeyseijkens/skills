@@ -190,10 +190,11 @@ fi
 
 # --- .claude* dirs: per-skill symlinks into <dir>/skills --------------------
 # deprecated/ is retired, so it is skipped. in-progress/ and misc/ are linked.
+# -L follows symlinked folders, so a skills folder symlinked into skills/ is linked too.
 srcs=()
 while IFS= read -r -d '' skill_md; do
   srcs+=("$(dirname "$skill_md")")
-done < <(find "$HERE/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0)
+done < <(find -L "$HERE/skills" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/deprecated/*' -print0)
 if [ ${#srcs[@]} -eq 0 ]; then
   echo "error: no SKILL.md found under $HERE/skills" >&2
   exit 1
