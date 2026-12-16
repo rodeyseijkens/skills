@@ -2,6 +2,7 @@
   "name": "rodeyseijkens-skills",
   "private": true,
   "license": "MIT",
+  "packageManager": "pnpm@12.28.0",
   "scripts": {
     "check-frontmatter": "node scripts/check-frontmatter.mjs"
   },
