@@ -22,7 +22,7 @@ function* stagedSkills() {
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
   const paths = git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR").split("\0");
   for (const where of paths) {
-    if (where === "SKILL.md" || where.endsWith("/SKILL.md")) yield [where, git("show", `:${where}`)];
+    if (where === "SKILL.md" || where.endsWith("/SKILL.md")) yield [where, git("show", `:0:${where}`)];
   }
 }
 
