@@ -1,5 +1,8 @@
 // Parses every SKILL.md's frontmatter with `yaml`, the parser the `skills`
 // installer uses, so a skill that would be skipped on install fails here first.
+// With --staged it checks only the SKILL.md files staged for commit, read from
+// the index, so the pre-commit hook judges exactly what gets committed.
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,11 +18,24 @@ function* skillFiles(dir) {
   }
 }
 
+function* stagedSkills() {
+  const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  const paths = git("diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR").split("\0");
+  for (const where of paths) {
+    if (where === "SKILL.md" || where.endsWith("/SKILL.md")) yield [where, git("show", `:${where}`)];
+  }
+}
+
+function* workingTreeSkills() {
+  for (const file of skillFiles(join(root, "skills"))) {
+    yield [relative(root, file), readFileSync(file, "utf8")];
+  }
+}
+
 const failures = [];
 
-for (const file of skillFiles(join(root, "skills"))) {
-  const where = relative(root, file);
-  const match = readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+for (const [where, text] of process.argv.includes("--staged") ? stagedSkills() : workingTreeSkills()) {
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match) {
     failures.push(`${where}: no frontmatter block`);
     continue;

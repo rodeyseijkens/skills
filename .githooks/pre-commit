@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Checks SKILL.md frontmatter before a commit that touches a SKILL.md.
+# Checks the frontmatter of every SKILL.md staged for commit, as staged.
 # Wired up by `pnpm install` (the `prepare` script sets core.hooksPath).
 set -euo pipefail
 
-git diff --cached --name-only --diff-filter=ACMR | grep -q '\(^\|/\)SKILL\.md$' || exit 0
+staged="$(git diff --cached --name-only -z --diff-filter=ACMR | tr '\0' '\n')"
+grep -qE '(^|/)SKILL\.md$' <<<"$staged" || exit 0
 
 if [ ! -d node_modules/yaml ]; then
   echo "pre-commit: node_modules is missing. Run \`pnpm install\` first." >&2
   exit 1
 fi
 
-pnpm run --silent check-frontmatter
+pnpm run --silent check-frontmatter --staged

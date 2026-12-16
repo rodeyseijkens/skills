@@ -117,7 +117,7 @@ Anything else dropped directly into `skills/` (for example an externally install
 pnpm install
 ```
 
-`pnpm install` points `core.hooksPath` at `.githooks/`. The pre-commit hook runs `pnpm run check-frontmatter` when a commit stages a `SKILL.md`.
+`pnpm install` points `core.hooksPath` at `.githooks/`. When a commit stages a `SKILL.md`, the pre-commit hook checks its frontmatter as staged, with `pnpm run check-frontmatter --staged`.
 
 ## License
 
