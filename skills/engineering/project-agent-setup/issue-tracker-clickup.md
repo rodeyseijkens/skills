@@ -98,4 +98,4 @@ Suggested mapping from wayfinder ticket type to ClickUp task type (adjust to the
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's subtasks with `clickup task view <map-id> --recursive --json --jq '.subtasks[]?'`, then bulk-view their IDs for full status, tags, assignees, and dependencies. Keep the open tasks tagged `wayfinder:<type>`, then drop any with an assignee or an open blocker. Use the status test in **Count open blockers**. Start with the first task in that array.
 - **Claim**: `clickup task edit <task-id> --assignee <your-user-id>`, the session's first write.
-- **Resolve**: `clickup comment add <task-id> "<answer>"`, then set the closed status. Read the map's markdown description, append the context pointer (gist + link) under Decisions so far, and write it back with `clickup task edit <map-id> --markdown-description "..."`.
+- **Resolve**: `clickup comment add <task-id> "<answer>"`, then set the closed status. Read the map's markdown description, add the context pointer (gist + link) under the `## Decisions so far` heading, and write it back with `clickup task edit <map-id> --markdown-description "..."`.
