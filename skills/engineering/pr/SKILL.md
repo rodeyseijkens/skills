@@ -8,15 +8,15 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
+        date: "2026-12-21"
+        commit: "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
     - skill: file-pr
       author: Theo Browne
       organisation: t3dotgg
       url: "https://github.com/t3dotgg/tstack/blob/main/skills/file-pr/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "680a65b151827c0844366a1aa03ef419d977dacf"
+        date: "2026-12-21"
+        commit: "b4260d887cf22bd26617cdf86847138577d46414"
   dependencies:
     - code-review
     - show-me
@@ -193,6 +193,10 @@ see:
   the output in a code block; text a reviewer can copy and search beats a
   picture of a terminal. Sketch the test that now fails and passes as
   pseudocode above its output.
+
+Proof is not the same as a permanent test. When the proof was a temporary test
+or repro that did not clear the repo's testing bar, show its before and after
+output and write `Tests kept: none`.
 
 How to capture the files and reference them in the body is in
 [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff changes

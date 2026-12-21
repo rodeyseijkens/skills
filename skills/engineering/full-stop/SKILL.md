@@ -9,8 +9,8 @@ metadata:
       organisation: t3dotgg
       url: "https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "680a65b151827c0844366a1aa03ef419d977dacf"
+        date: "2026-12-21"
+        commit: "b4260d887cf22bd26617cdf86847138577d46414"
   dependencies:
     - git-atomic-commit
     - code-review
@@ -48,8 +48,9 @@ devices, running the app or a dev server, screenshots, and visual checks.
 
 Rules about *how* to test still apply: follow rules that name the correct
 command, fixture, or check. This permission only removes the ask-first or
-leave-it-to-the-user step. If a preferred method cannot prove the change, use a
-gated method under this permission.
+leave-it-to-the-user step. It does not override a repo's keep bar for permanent
+CI tests. If a preferred method cannot prove the change, use a gated method
+under this permission.
 
 It covers only the tests needed for this task. It does not add permission for
 production changes, data deletion, or anything outside the repository, and it
@@ -64,6 +65,27 @@ the default branch, bypass branch protection, or delegate those actions.
 Disable existing auto-merge and remove the PR from any merge queue before work
 begins; check again before each push. Report these changes. If you cannot
 prevent automatic merging, report the blocker before proceeding.
+
+## WIP on pushback
+
+If the PR is open and the user pushes back in any way (disagrees with the
+approach, asks for changes, flags an issue, or questions the diff), mark the PR
+as WIP immediately, before you investigate, edit code, or reply:
+
+1. Convert the PR to a draft (`gh pr ready --undo` or your PR tool's draft
+   action) if it is not one already, and add a `WIP:` prefix to the title if it
+   does not have one.
+2. Confirm auto-merge is off and the PR is not in a merge queue.
+3. If the PR is already merged or closed, stop and report that immediately.
+4. If you cannot convert the PR to a draft, still add the `WIP:` prefix,
+   disable auto-merge, and warn the user that the PR is still mergeable.
+
+Report when you mark the PR as WIP or ready again. Keep it in draft with the
+`WIP:` prefix while you discuss or iterate. When the pushback is resolved and
+the updated commits are pushed, remove the prefix and mark the PR ready for
+review (`gh pr ready` or your PR tool's ready action) so CI and review bots run
+on the new head before you stop at the gate. If you hand back with an open
+question or unresolved pushback, leave the PR as a draft with the `WIP:` prefix.
 
 ## Steps
 
@@ -85,13 +107,16 @@ prevent automatic merging, report the blocker before proceeding.
    workflow, including the reviews `pr` triggers, and finds no issue or spec
    file, give it that request, quoted verbatim, as the spec.
 5. **File the PR** with the `pr` skill. Rebase onto the latest default branch
-   first. The description carries one short line on how the change was proven.
+   first and open a real PR, not a draft. Its Evidence section shows how the
+   change was proven (`Tests kept: none` is fine when no permanent test cleared
+   the repo's bar).
 6. **Babysit the PR** with the `babysit-pr` skill. Fix real findings and CI
    failures. Get proof for each fix before you push it.
 7. **Stop at the gate.** Report the handoff. Never merge.
 8. **Report** in your final message: the PR link, the final head SHA, your
    proof, the review outcome, any dismissed findings, the soft follow-ups, each
-   decision you made for the user, and the remaining risk.
+   decision you made for the user, the remaining risk, and whether the PR is
+   still open, unmerged, and in draft/WIP.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
@@ -106,8 +131,11 @@ reproduction, a screenshot. Use the most direct proof the change allows:
 - Reproduce the original failure, apply the fix, then watch the same
   reproduction pass.
 - Run the checks that the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none
-  and the repo has a test setup.
+- Proof is not automatically a permanent CI test. A temporary test that fails
+  before the fix and passes after is valid proof; delete it before committing
+  unless it clears the repo's testing bar (or, if the repo has none, guards a
+  realistic user-facing regression that types, lint, and existing tests miss).
+  Record ephemeral proof in the PR's Evidence section.
 - For UI and runtime behavior, run the app and look at the change. Green mocked
   tests do not prove that the user experience works. Attach screenshots or a
   recording to the PR when they help; the `pr` skill's Evidence section covers
@@ -129,14 +157,16 @@ Full confidence means all of these are true on the latest commit:
   mergeable.
 
 Fetch the target branch and check the live PR's head, base, checks, reviews,
-and mergeability. Confirm it is open, not a draft, and not set to merge without
-the user. If someone else merged it, report that instead.
+and mergeability. Confirm it is open and not set to merge without the user. If
+someone else merged it, report that instead.
 
-- **Ready to merge:** the gate passes. Leave the PR open and unmerged.
-- **Waiting for required approval:** only human approval remains. Confirm that
-  this is the actual blocker.
+- **Ready to merge:** the gate passes, and the PR is not a draft or marked
+  `WIP:`. Leave the PR open and unmerged.
+- **Waiting for required approval:** only human approval remains, and the PR is
+  not a draft or marked `WIP:`. Confirm that this is the actual blocker.
 - **Blocked:** explain what prevents readiness, what you tried, and what is
-  needed. Use the harness's question tool.
+  needed. Keep the PR in draft with `WIP:` if pushback is unresolved. Use the
+  harness's question tool.
 
 In T3 Code, call `unwatch_pull_request` before the handoff or a question.
 

@@ -9,8 +9,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
+        date: "2026-12-21"
+        commit: "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
   dependencies:
     - project-agent-setup
     - tdd
@@ -25,7 +25,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Start every subagent with a fresh context window.
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 

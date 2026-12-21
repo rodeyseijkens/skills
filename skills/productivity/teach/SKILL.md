@@ -10,8 +10,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
+        date: "2026-12-21"
+        commit: "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
 ---
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
@@ -102,6 +102,8 @@ The user may specify an exact thing they want to learn. If they don't, figure ou
 Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
 
 Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
+
+Only cite URLs you have opened this session.
 
 For acquiring knowledge, difficulty is the enemy. It eats working memory you need for understanding.
 

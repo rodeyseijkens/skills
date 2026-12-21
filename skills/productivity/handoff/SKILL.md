@@ -9,8 +9,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
+        date: "2026-12-21"
+        commit: "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
 ---
 
 Write a handoff so a fresh agent can continue the work. If this harness can open a new thread or session with a first prompt, the handoff is that prompt and you write no file. Otherwise the handoff is a markdown file.
@@ -34,6 +34,8 @@ Write a handoff so a fresh agent can continue the work. If this harness can open
 ## Handoff content
 
 Summarize the conversation so a fresh agent can continue the work.
+
+Start the handoff with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 
 Include a "suggested skills" section naming which skills the next agent should call the Skill tool for.
 

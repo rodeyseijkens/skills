@@ -8,8 +8,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "72188b29f453b07d5759c56e303e1542cb1cea92"
+        date: "2026-12-21"
+        commit: "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
 ---
 
 Interview the user relentlessly about every aspect of this until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
@@ -61,7 +61,7 @@ Maintain a **frontier**: the set of unresolved decisions that are currently acti
 
 ## Confirmation gate
 
-Do not enact the plan until the user confirms the shared understanding has been reached. The completion criterion is explicit: the plan is enacted only after the user types confirmation (or equivalent). If the conversation feels done but you have not received confirmation, ask for it; do not infer it from silence.
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not enact the plan until the user confirms the shared understanding has been reached. The completion criterion is explicit: the plan is enacted only after the user types confirmation (or equivalent). If the conversation feels done but you have not received confirmation, ask for it; do not infer it from silence.
 
 The grill is done when the human confirms. Until then, every "we're aligned" or "the plan is clear" you might want to say is premature.
 
