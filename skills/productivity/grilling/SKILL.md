@@ -61,7 +61,7 @@ Maintain a **frontier**: the set of unresolved decisions that are currently acti
 
 ## Confirmation gate
 
-Do not enact the plan until the user confirms the shared understanding has been reached. The completion criterion is explicit: the plan is enacted only after the user types confirmation (or equivalent). If the conversation feels done but you have not received confirmation, ask for it; do not infer it from silence.
+The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not enact the plan until the user confirms the shared understanding has been reached. The completion criterion is explicit: the plan is enacted only after the user types confirmation (or equivalent). If the conversation feels done but you have not received confirmation, ask for it; do not infer it from silence.
 
 The grill is done when the human confirms. Until then, every "we're aligned" or "the plan is clear" you might want to say is premature.
 
