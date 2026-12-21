@@ -8,8 +8,8 @@ metadata:
       organisation: t3dotgg
       url: "https://github.com/t3dotgg/tstack/blob/main/skills/modernize/SKILL.md"
       alignment:
-        date: "2026-12-05"
-        commit: "680a65b151827c0844366a1aa03ef419d977dacf"
+        date: "2026-12-21"
+        commit: "b4260d887cf22bd26617cdf86847138577d46414"
   dependencies:
     - leaving-pr-comments
 ---
