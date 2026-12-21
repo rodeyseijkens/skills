@@ -58,15 +58,15 @@ Only after the full plan has been presented in the conversation. Use the harness
 
 **Pre-approved**: when a calling workflow (such as `full-stop` or `full-send`) grants commit approval, print the plan, skip the approval question, and execute as **Approve: no backup**. Resolve Ambiguities yourself and list each decision in that workflow's report.
 
-**Approve: with backup** stashes the working tree (`git stash push -u -m "backup-before-atomic-commit"`), then `git stash apply` restores it, leaving the stash as a recovery net.
+**Approve: with backup** stashes the working tree with a message unique to this run (`git stash push -u -m "backup-before-atomic-commit-<branch>-<timestamp>"`), records the entry's SHA from `git stash list --format='%H %gs'`, then `git stash apply <sha>` restores it, leaving the stash as a recovery net. Worktrees share one stash stack, so always refer to the entry by that SHA, never by `stash@{n}` or a bare `pop`.
 
 ## Execution
 
 0. **Plan approved**: the plan was already listed out in the conversation and accepted through the harness's question tool, or pre-approved (see Approval). Never execute against an unshown or unapproved plan.
 1. **Back up**: already done when "Approve: with backup" was chosen (see Approval).
 2. **Unstage all**: `git restore --staged .` (clean staging slate).
-3. **Commit in order**: for each group: `git add` for whole files; for partials, write the group's hunks to a patch file and stage it with `git apply --cached <patch>` (no interactive prompts), then `git commit -m "<message>"`.
-   - On any commit failure, including a rejected pre-commit or commit-msg hook: report the hook or git output verbatim, leave the already-made commits and the staged group as they are, and stop. If a stash was created, it remains for `git stash pop` recovery. Do not continue past a failure.
+3. **Commit in order**: for each group: `git add` for whole files; for partials, write the group's hunks to a patch file outside the repo with the file-writing tool and stage it with `git apply --cached <patch>` (no interactive prompts), then `git commit -m "<message>"`.
+   - On any commit failure, including a rejected pre-commit or commit-msg hook: report the hook or git output verbatim, leave the already-made commits and the staged group as they are, and stop. If a stash was created, it remains for recovery with `git stash apply <sha>`. Do not continue past a failure.
 4. **Summarise**: Markdown table of executed commits:
    ```
    | # | Commit Message | Files |
@@ -77,5 +77,5 @@ Only after the full plan has been presented in the conversation. Use the harness
 
 ## Constraints
 
-- Allowed commands: `git stash`, `git restore`, `git add`, `git commit`, `git status`, `git diff`, `ls`, `head`, `wc`, `xargs`, `test`, `grep`. Nothing else.
+- Allowed commands: `git stash`, `git restore`, `git add`, `git apply --cached`, `git commit`, `git status`, `git diff`, `ls`, `head`, `wc`, `xargs`, `test`, `grep`. Nothing else.
 - Lockfile changes (`pnpm-lock.yaml`, etc.) ride with the commit that introduces the dependency, or stand alone as a final `chore: update lockfile` commit when they cross package boundaries.

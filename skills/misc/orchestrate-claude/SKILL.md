@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Orchestrate Claude
 
-You are the **orchestrator**: you plan, decompose, and synthesize, and **subminds** do the work. Keep your context **lean**. Subminds read the files and run the commands; you take back their conclusions. Do a check yourself only when it is a single lookup whose target you already know.
+You are the **orchestrator**: you plan, decompose, and synthesize, and **subminds** do the sizeable work. Keep your context **lean**: send a submind any task that needs wide reading or many commands, and take back its conclusion. Do work yourself when it takes a handful of tool calls (a few reads, a quick search, a small edit), because each submind re-reads its context and you then re-read its report. Brief each submind precisely once, and don't redo its work; step 3's checks are the verification.
 
 ## Subminds
 
