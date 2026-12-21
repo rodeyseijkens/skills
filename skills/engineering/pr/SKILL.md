@@ -194,6 +194,10 @@ see:
   picture of a terminal. Sketch the test that now fails and passes as
   pseudocode above its output.
 
+Proof is not the same as a permanent test. When the proof was a temporary test
+or repro that did not clear the repo's testing bar, show its before and after
+output and write `Tests kept: none`.
+
 How to capture the files and reference them in the body is in
 [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff changes
 anything visible.

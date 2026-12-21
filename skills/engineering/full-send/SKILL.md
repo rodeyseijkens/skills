@@ -41,10 +41,10 @@ It does not grant permission to delete data, change production, modify unrelated
 ## Workflow
 
 1. **Finish.** Continue the user's stated goal with the smallest complete change. If on the default branch, create a task branch.
-2. **Prove.** Reproduce the original failure or run the most direct validation available. Run required CI-equivalent checks; for UI/runtime changes, inspect the actual experience when possible. Report anything not verified.
+2. **Prove.** Reproduce the original failure or run the most direct validation available. Follow `full-stop`'s Proof rules: a temporary test is valid proof, and it stays only if it clears the repo's testing bar. Run required CI-equivalent checks; for UI/runtime changes, inspect the actual experience when possible. Report anything not verified.
 3. **Commit.** Use the local `git-atomic-commit` skill. Commit every later fix the same way before re-reviewing or pushing it.
 4. **Review.** Follow `full-stop`'s step 4 (**Review it**) in full. Its spec rule covers every `code-review` in this workflow, with the full-send request as the spec.
-5. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first. Include a short line explaining proof. Do not create a second PR if one already exists for the branch.
+5. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first and open a real PR, not a draft. Its Evidence section shows how you proved the change (`Tests kept: none` is fine when no permanent test cleared the repo's bar). Do not create a second PR if one already exists for the branch.
 6. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix before pushing it.
 7. **Check the merge gate.** On the latest head, confirm:
    - Proof covers every change.

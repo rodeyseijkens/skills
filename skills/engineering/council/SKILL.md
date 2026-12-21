@@ -43,18 +43,22 @@ findings, disagreements, and recommended next steps.
 
 Do not wait idle. When a result arrives, check its findings against the code
 at once and decide what to fix while the other delegates run. Do not edit
-files while a delegate still reviews the same checkout. If the user's
+files until every blocking delegate has finished the round. If the user's
 instructions mark a delegate as non-blocking, do not wait for it; treat a
 late result as feedback and do not record its score.
 
 ## Rounds and the cap
 
-For a code review, ask each delegate for a score out of 10. Count each full
-review pass as one round. A fresh review after fixes starts a new round.
+For a code review, ask each delegate for a score out of 10. Tell them not to
+deduct points for missing permanent tests on narrow fixes, UI polish, or exotic
+edges when the author provides verification proof, and to flag low-value or
+redundant new tests in the diff. Count each full review pass as one round. A fresh review after fixes starts a new round.
 
 If you agree with their recommendations, make the changes and request a fresh
 review after. Keep fighting to keep scope limited: repeated reviews must not
-turn into scope creep.
+turn into scope creep. Never add tests or extract helpers only to satisfy
+optional nits or chase a higher score once real bugs are fixed. If review fixes
+start growing the PR meaningfully, stop and check with the user.
 
 **Cap: three rounds.** If the delegates have not all agreed after round three,
 stop. Report the remaining disagreements, each delegate's score, and your

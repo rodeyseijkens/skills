@@ -102,10 +102,14 @@ Screenshots and videos help as well. When a fix changes anything visible, the
 `pr` skill's Evidence section covers capturing and hosting them.
 
 Keep the PR at the size the user's goal needs. Review loops tend to grow a PR one
-cheap-looking fix at a time. Fix real bugs in the intended case. Decline the rest
-with a written reason, and list them as follow-ups: unneeded tests, guards for
-edge cases that do not matter, extra integration or compatibility, and small
-performance costs. Prefer the fix that deletes or narrows code.
+cheap-looking fix at a time. Fix real bugs in the intended case. Prove each fix
+before pushing, and commit a new test only if it clears the repo's testing bar:
+do not add a test by default for every review-round fix. Decline the rest with a
+written reason (cite the repo's testing bar when declining a request for tests),
+and list them as follow-ups: unneeded tests, guards for edge cases that do not
+matter, extra integration or compatibility, and small performance costs. Prefer
+the fix that deletes or narrows code. If review fixes start growing the PR
+meaningfully, stop and check with the user before going further.
 
 ## Base branch and merging
 
