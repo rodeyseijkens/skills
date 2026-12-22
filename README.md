@@ -91,7 +91,7 @@ Communication, style, and other standalone skills.
 
 **User-invoked**
 
-- **[orchestrate-claude](skills/misc/orchestrate-claude/SKILL.md)**: Run a task as orchestrator: plan it, send deep reasoning to Opus, mechanical work to Sonnet, and classification to Haiku subagents, then synthesize the results.
+- **[orchestrate-claude](skills/misc/orchestrate-claude/SKILL.md)**: Fan a large job out to Claude subagents when it splits into independent pieces, with each piece on the cheapest model that passes its check. Anything else runs directly in the session.
 
 **Model-invoked**
 

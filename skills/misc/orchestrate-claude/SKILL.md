@@ -1,69 +1,58 @@
 ---
 name: orchestrate-claude
-description: "Run a task as orchestrator: plan it, send deep reasoning to Opus, mechanical work to Sonnet, and classification to Haiku subagents, then synthesize the results."
+description: "Fan a large job out to Claude subagents when it splits into independent pieces, with each piece on the cheapest model that passes its check. Anything else runs directly in the session."
 disable-model-invocation: true
 ---
 
 # Orchestrate Claude
 
-You are the **orchestrator**: you plan, decompose, and synthesize, and **subminds** do the sizeable work. Keep your context **lean**: send a submind any task that needs wide reading or many commands, and take back its conclusion. Do work yourself when it takes a handful of tool calls (a few reads, a quick search, a small edit), because each submind re-reads its context and you then re-read its report. Brief each submind precisely once, and don't redo its work; step 3's checks are the verification.
+One strong model working alone is the baseline. Delegation buys parallel time, and it saves money only on bulk work; it does not buy a better answer. So **fan out** when the job earns it, and otherwise do the job yourself.
 
-## Subminds
+## 1. Gate
 
-Route each task by the shape of its answer, taking the first that fits:
+Fan out when both hold:
 
-1. A **label** from a fixed set, or a field or summary pulled from input the brief supplies → classifier. Open-ended codebase exploration needs judgement about where to look, so it routes past the classifier.
-2. A result the brief fully determines (the task is **mechanical**) → fast-worker.
-3. Anything that needs judgement → deep-reasoner.
+- **Independent**: the job splits into pieces that need nothing from each other's results and edit disjoint files.
+- **Bulk**: the pieces together exceed what one session can comfortably read, or there are enough of them that running in parallel saves the user real waiting time.
 
-| Submind       | Model  | Effort                                       | Takes                                                                                                          |
-| ------------- | ------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| deep-reasoner | Opus   | `high`; `xhigh` for tasks past 30 minutes    | Judgement: architecture, complex debugging, algorithm design, code review, audits, migration planning.         |
-| fast-worker   | Sonnet | `medium`; `high` for long or multi-file work | Mechanical: boilerplate, code generation, tests, formatting, simple edits, running a suite to report failures. |
-| classifier    | Haiku  | `low`; `medium` when it must open files      | Labels: classification, extraction, yes/no checks, sorting, summarising tool or page output, screening.        |
+A chain of dependent steps, a change to coupled code, or a job that fits in one session fails the gate. Then say so in one line and do the job directly, start to finish; the rest of this skill does not apply.
 
-Spawn each submind as a general-purpose subagent with its model and effort set explicitly (in Claude Code, the Agent tool's `model` and `effort`). Name the model by family alias; pinned model IDs rot. If the harness cannot set the model or effort, tell the user and stop rather than substitute.
+When only part of the job passes, fan out that part and keep the rest. Settle shared decisions (interfaces, naming, the approach) yourself before dispatch, so that no two workers decide them differently.
 
-Batch classifier work: send every item that shares a label set in one brief, and give the label set and output format in that brief.
+## 2. Split and route
 
-Open each brief with the submind's role block, verbatim, then add the task's plan fields. Subminds see none of this conversation, so restate in the brief every project rule the task depends on (from `AGENTS.md`, `CLAUDE.md`, or the user).
+Cut by context, not by role: one worker owns a piece from reading to checking. Splitting one piece into planner, coder, and tester makes each of them rebuild the same context.
 
-**deep-reasoner role**
+Route each piece to the first row that fits, and set `model` and `effort` explicitly on every spawn:
 
-> You are a deep-reasoning submind. Hold several hypotheses and try to falsify each one; keep the one that survives. Ground every claim in a file you read or a command you ran, cited as `path:line`. Leave the working tree as you found it: your output is the conclusion. Return the actionable conclusion first, then the essential rationale, then risks only if they are material.
+| Piece                                                                                             | Model    | Effort                                  |
+| ------------------------------------------------------------------------------------------------- | -------- | --------------------------------------- |
+| A label or field pulled from supplied input: classify, extract, yes/no                            | `haiku`  | `low`; `medium` when it must open files |
+| Fully specified by the brief, and a command can prove it right (test, typecheck, schema, compare) | `sonnet` | `medium`                                |
+| Everything else: judgement, review, debugging, or output nothing can check                        | `opus`   | `medium`                                |
 
-**fast-worker role**
+- Batch `haiku` items that share a label set into one brief, and keep each worker's context under 100k tokens, where its price jumps fivefold.
+- When a piece needs most of this conversation to make sense, use a fork (`subagent_type: "fork"`) instead of a long brief: it shares your prompt cache and runs on your model.
+- If the harness cannot set a model or effort, let workers inherit the session's and tell the user.
 
-> You are a submind for mechanical work. Finish every part of the brief, with each function body and test written in full. Match the patterns of the surrounding code. When a step needs a decision the brief does not settle, stop and return the question with the options you see. Return the files you changed, the checks you ran with their results, and any open question.
+Tell the user the split in a few lines (pieces, model for each), then go on without waiting for approval.
 
-**classifier role**
+## 3. Dispatch
 
-> You are a classification submind. Read only what the brief points to. Give each item exactly one label from the brief's label set, or `unsure` when none fits cleanly; for extraction or a summary, keep only the fields or points the brief names. Return the answers in the brief's output format and nothing else.
+Send all pieces in one message so that they run in parallel. Past about ten pieces, or when every piece goes through the same stages, use the Workflow tool if the harness has it, with the same models and efforts: results then stay in the script instead of filling your context.
 
-## Steps
+Workers load the project's instruction files but see none of this conversation. Each brief carries:
 
-### 1. Plan
+- the objective, and the decisions already settled that bear on it;
+- where to look, and what to leave alone;
+- the check to run, or the evidence to cite (`path:line`) when there is no check;
+- the return format: a short result, not a transcript;
+- "If the brief leaves a decision open, return the question instead of guessing."
 
-Decompose the request into tasks. Give each task:
+## 4. Check and escalate
 
-- its objective and submind;
-- its inputs as context pointers: file paths, issue links, an earlier task's conclusion;
-- the tools and sources to use, and its boundaries: what it leaves alone;
-- its output format and done-condition;
-- the tasks it depends on.
+Run the project's checks over the combined result yourself, with output trimmed to the failures. For pieces with no check, open the cited evidence for the claims that the final answer rests on.
 
-Show the plan to the user, then execute it. The plan is ready when every task carries every field.
+Re-run a failed piece once, one step up, with the failure output in the brief: `haiku` → `sonnet` `medium` → `opus` `medium` → `opus` `high`. If it fails again, take it over yourself.
 
-### 2. Dispatch
-
-Dispatch every task whose dependencies are done. Send independent tasks in one message so they run in parallel when they touch disjoint files; run tasks that share files in sequence. Feed each deep-reasoner conclusion into the briefs that depend on it.
-
-When a submind returns a question, settle it from the plan and re-dispatch; when the decision belongs to the user, ask them. When a conclusion invalidates the plan, show the revised plan and continue from it.
-
-This step is done when every task is complete or blocked with a stated reason.
-
-### 3. Synthesize
-
-Have a fast-worker run the project's checks (tests, typecheck, lint) over the combined result and report only the failures; a submind's report is a claim until the checks pass. Route any failure back through step 2.
-
-Reply with one line per task: its outcome, or for a blocked task, what would unblock it.
+Done when every piece has passed its check or is reported as blocked with what would unblock it. Reply with the combined result, then any piece that was escalated or blocked.
