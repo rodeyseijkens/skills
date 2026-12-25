@@ -91,7 +91,7 @@ Communication, style, and other standalone skills.
 
 **User-invoked**
 
-- **[orchestrate-claude](skills/misc/orchestrate-claude/SKILL.md)**: Fan a large job out to Claude subagents when it splits into independent pieces, with each piece on the cheapest model that passes its check. Anything else runs directly in the session.
+- **[orchestrate-claude](skills/misc/orchestrate-claude/SKILL.md)**: Fan a large job out to Claude subagents when it splits into independent pieces, with each piece on the cheapest model suited to it. Anything else runs directly in the session.
 
 **Model-invoked**
 
