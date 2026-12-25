@@ -17,6 +17,8 @@ Fan out when both hold:
 
 A chain of dependent steps, a change to coupled code, or a job that one session would finish about as fast fails the gate. Then say so in one line and do the job directly, start to finish; the rest of this skill does not apply.
 
+The exception is a task whose own words ask for a fan-out or parallel workers; invoking this skill is not such a request. Then fan out the independent pieces even when they are not bulk, and mention it if working directly would be faster.
+
 When only part of the job passes, fan out that part and keep the rest. Settle shared decisions (interfaces, naming, the approach) yourself before dispatch, so that no two workers decide them differently.
 
 ## 2. Split and route
@@ -50,7 +52,7 @@ General-purpose workers load the project's instruction files but see none of thi
 - the return format: a short result, not a transcript;
 - "If the brief leaves a decision open, return the question instead of guessing."
 
-When a worker returns a question, answer it and send the piece back to the same model; ask the user only when the decision is theirs. This step is done when every piece has returned a result.
+When a worker returns a question, answer it by messaging that same worker, or re-spawn on the same model with the answer in the brief if the harness cannot resume one; ask the user only when the decision is theirs. This step is done when every piece has returned a result.
 
 ## 4. Check and escalate
 
