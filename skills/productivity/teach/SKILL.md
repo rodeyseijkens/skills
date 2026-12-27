@@ -10,8 +10,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md"
       alignment:
-        date: "2026-12-21"
-        commit: "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
+        date: "2026-12-27"
+        commit: "c00d7366b32ef2322bdf338c32962d7599c189d9"
 ---
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.

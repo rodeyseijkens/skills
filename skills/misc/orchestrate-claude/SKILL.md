@@ -32,7 +32,7 @@ Spawn general-purpose subagents. Route each piece to the first row that fits, an
 | A label or field pulled from supplied input: classify, extract, yes/no                            | `haiku`  | `low`; `medium` when it must open files |
 | Fully specified by the brief, and a command can prove it right (test, typecheck, schema, compare) | `sonnet` | `medium`                                |
 | Bulk reading whose findings cite evidence you can open: audits, defect searches, surveys          | `sonnet` | `high`                                  |
-| Everything else: design, hard debugging, or a judgement nothing can check                         | `opus`   | `medium`                                |
+| Everything else: design, hard debugging, or a judgement nothing can check                         | `opus`   | `high`                                  |
 
 - Batch `haiku` items that share a label set into one brief, and keep each worker's context under 100k tokens, where its price jumps fivefold.
 - When a piece needs most of this conversation to make sense, use a fork (`subagent_type: "fork"`) instead of a long brief. It shares your prompt cache and runs on your model, so the table does not apply to it.
@@ -58,6 +58,6 @@ When a worker returns a question, answer it by messaging that same worker, or re
 
 Run the project's checks over the combined result yourself, with output trimmed to the failures. For pieces with no check, open the cited evidence for the claims that the final answer rests on.
 
-Give a failed piece one retry with the failure output in the brief: `haiku` pieces go to `sonnet` `medium`, `sonnet` pieces to `opus` `medium`, and `opus` pieces to `opus` `high`. If the retry or a fork fails, take the piece over yourself.
+Give a failed piece one retry with the failure output in the brief: `haiku` pieces go to `sonnet` `medium`, `sonnet` pieces to `opus` `high`, and `opus` pieces to `opus` `xhigh`. If the retry or a fork fails, take the piece over yourself.
 
 Done when every piece has passed its check, had its evidence confirmed, or is reported as blocked with what would unblock it. Reply with the combined result, then any piece that was escalated or blocked.
