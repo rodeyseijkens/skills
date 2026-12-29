@@ -205,9 +205,10 @@ How to capture with any tool, build the sheet, and reference the files in the
 body is in [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff
 changes anything visible.
 
-Done when every visible change has a sheet, a before and after recording, or, past
-the three main claims, a line of text in the body; or the body names each capture
-attempt and its exact blocker and the user has been asked.
+Done when every visible change has a sheet or the plain table that stands in for
+it, a before and after recording, or, past the three main claims, a line of text
+in the body; or the body names each capture attempt and its exact blocker and the
+user has been asked.
 
 ### Merge Danger
 

@@ -77,7 +77,8 @@ GitHub plays `.mp4`, `.mov` and `.webm` inline; convert anything else.
 Check every frame, recordings included, for secrets, personal data, and unrelated
 windows. Keep each file under 10 MB, GitHub's attachment limit, sheets included.
 
-Done when every claim has a before and an after file, each checked for private
+Done when every claim has a before and an after file (a new screen has only the
+after), each checked for private
 details, or the Evidence section names each capture attempt and its exact blocker
 and the user has been asked.
 
@@ -88,7 +89,7 @@ script on top of ImageMagick; write its output to the scratch directory. Version
 sit next to each other, or below each other when the row would be too wide to
 read.
 
-Use a single row per sheet:
+Use one kind of mark per sheet:
 
 | The change | Option |
 | --- | --- |
@@ -116,10 +117,11 @@ Look at the finished PNG at 900px wide, about what GitHub shows:
 Exit code 1 means the readings contradict the claim. Look for the cause in the
 change or the capture setup, and leave the readings as measured.
 
-Done when the script exits 0 and the PNG meets all three points.
+A plain image table stands in for the sheet when ImageMagick cannot be installed,
+or when the screen is new and has no before.
 
-Use a plain image table, before and after or only after, when ImageMagick cannot
-be installed or the screen is new and has no before.
+Done when the script exits 0 and the PNG meets all three points, or the plain
+table stands in for one of those two reasons.
 
 ## When the capture stalls
 
