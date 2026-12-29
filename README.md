@@ -41,7 +41,7 @@ Skills for code work: development, debugging, triage, shipping, and architecture
 - **[commit](skills/engineering/commit/SKILL.md)**: Split uncommitted git changes into atomic Conventional Commits and execute them.
 - **[check-version-bump](skills/engineering/check-version-bump/SKILL.md)**: Audit package version bumps before committing: fetch release notes, map breaking changes to the repo's usage, and report blockers, behavior changes, and safe updates.
 - **[full-stop](skills/engineering/full-stop/SKILL.md)**: Take a change to a PR that is ready for the user to merge, without merging it.
-- **[full-send](skills/engineering/full-send/SKILL.md)**: Finish, prove, review, file, and babysit a PR, then merge it when the user explicitly grants full-send authority.
+- **[full-send](skills/engineering/full-send/SKILL.md)**: Finish, prove, and review a change, then land it when the user explicitly grants full-send authority: by PR and merge, or by a direct push to the default branch if the user picks that.
 - **[takeover](skills/engineering/takeover/SKILL.md)**: Take over existing work in a PR, branch, or agent thread and finish it while preserving the original contributors' credit.
 - **[catch-up](skills/engineering/catch-up/SKILL.md)**: Get back into an old thread: check whether the work is still needed, then drop it cleanly or modernize it and summarize where it stands.
 - **[council](skills/engineering/council/SKILL.md)**: Get review or feedback from three models on different providers, looping until they agree or the round cap is reached.
