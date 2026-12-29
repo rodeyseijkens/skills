@@ -7,9 +7,7 @@ General workflow tools, not code-specific.
 Reachable only when you type them (`disable-model-invocation: true`).
 
 - **[grill-me](./grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.
-- **[html-report](./html-report/SKILL.md)**: Turn a plan into a visual HTML report.
 - **[teach](./teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[todo](./todo/SKILL.md)**: Queue an item into the agent's todo list; it preempts the running task when urgent enough, otherwise slots it in by priority.
 - **[to-questionnaire](./to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can.
 - **[wait-what](./wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary.
 

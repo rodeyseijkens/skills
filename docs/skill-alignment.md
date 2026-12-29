@@ -29,7 +29,7 @@ Present the report and proposed sync scope to the user. Do not edit skill files,
 
 ## 3. Review external candidates
 
-Always review eligible, stable skills in the credited source repositories that are not represented by an existing credit. Follow the existing candidate-scope decisions: review Matt Pocock, t3dotgg, Humanlayer, and JuliusBrussee candidates; exclude upstream `in-progress` skills and do not expand Cursor's `pstack` collection beyond the already credited `unslop` skill unless the user explicitly reopens that scope. Candidate review is a separate decision phase from syncing existing skills.
+Always review eligible, stable skills in the credited source repositories that are not represented by an existing credit. Follow the existing candidate-scope decisions: review Matt Pocock, t3dotgg, and Humanlayer candidates; exclude upstream `in-progress` skills and do not expand Cursor's `pstack` collection beyond the already credited `unslop` skill unless the user explicitly reopens that scope. Candidate review is a separate decision phase from syncing existing skills.
 
 For each candidate under consideration:
 

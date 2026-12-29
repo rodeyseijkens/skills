@@ -28,7 +28,6 @@ Skills for code work: development, debugging, triage, shipping, and architecture
 **User-invoked**
 
 - **[skill-router](skills/engineering/skill-router/SKILL.md)**: Ask which skill or flow fits your situation. A router over the user-invoked skills in this repo.
-- **[prompt-optimizer](skills/engineering/prompt-optimizer/SKILL.md)**: Distill a prompt or instruction file into a predictable instruction hierarchy.
 - **[grill-with-docs](skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that challenges your plan against the existing domain model, sharpens terminology, and updates `GLOSSARY.md` and ADRs inline.
 - **[triage](skills/engineering/triage/SKILL.md)**: Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.
 - **[improve-codebase-architecture](skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
@@ -72,9 +71,7 @@ General workflow tools, not code-specific.
 **User-invoked**
 
 - **[grill-me](skills/productivity/grill-me/SKILL.md)**: Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved.
-- **[html-report](skills/productivity/html-report/SKILL.md)**: Render a plan as a single self-contained HTML report (Tailwind + Mermaid from CDNs, no build step).
 - **[teach](skills/productivity/teach/SKILL.md)**: Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
-- **[todo](skills/productivity/todo/SKILL.md)**: Queue an item into the agent's todo list: preempts the running task when urgent enough, otherwise slots it in by priority.
 - **[to-questionnaire](skills/productivity/to-questionnaire/SKILL.md)**: Turn a decision you can't answer alone into a Markdown questionnaire for the one person who can.
 - **[wait-what](skills/productivity/wait-what/SKILL.md)**: Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, using your `GLOSSARY.md` vocabulary.
 
@@ -96,14 +93,6 @@ Communication, style, and other standalone skills.
 **Model-invoked**
 
 - **[unslop](skills/misc/unslop/SKILL.md)**: Cut AI tells from any writing. The shared editing pass behind `pr` and `resolve-pr-comments`.
-- **[caveman](skills/misc/caveman/SKILL.md)**: Ultra-compressed communication mode. Speaks like a smart caveman while keeping full technical accuracy.
-
-## In progress
-
-Skills under `skills/in-progress/` are candidates or adapted external skills that are not yet part of the stable categories.
-
-- **[design-control-loop](skills/in-progress/design-control-loop/SKILL.md)**: Design a codebase-specific agent control loop and build its locally runnable components and CI workflow.
-- **[last-20-percent](skills/in-progress/last-20-percent/SKILL.md)**: Find and finish the experiential details that make a working solution feel complete.
 
 ## Layout
 
@@ -125,6 +114,5 @@ MIT: see [LICENSE](LICENSE).
 
 Original work Copyright (c) Matt Pocock.
 Original work Copyright (c) Lauren Tan.
-Original work Copyright (c) Julius Brussee.
 Original work Copyright (c) Theo Browne.
 Modifications Copyright (c) Rodey Seijkens.

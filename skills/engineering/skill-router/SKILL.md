@@ -111,7 +111,6 @@ Off the main flow entirely.
 - **`/orchestrate-claude`** fans a large job out to parallel Claude subagents, then checks and combines their results. Reach for it when the job splits into independent pieces that are too much for one session or too slow one at a time, such as a repo-wide audit or the same change in many packages. For dependent steps or coupled code it says so and works directly, because one session on a strong model usually costs less for the same result.
 - **`/modernize`** updates an old PR against its intended base and current architecture, and decides whether the PR should still exist: `MODERNIZE`, `REWORK`, or `CLOSE`. It rebases with `--force-with-lease`, never merges, and never closes without permission. Model-invoked, so ask to rebase or modernize a PR.
 - **`/babysit-pr`** and **`/leaving-pr-comments`** are the shipping primitives the flows above call: one watches a PR, the other formats every comment posted on your behalf.
-- **`/todo`** queues a new item into the current session's todo list while a task is already underway. The agent weighs it against the running task and either **preempts** (starts it now, then resumes the suspended task) or **places** it at the slot its urgency earns. Reach for it whenever something new lands mid-task and you want it tracked at the right priority.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition
