@@ -70,10 +70,12 @@ v=-1
 # Checks a box and stores it in hundredths of a px, into $box: bash has whole
 # numbers only, and rounding a box early would make a gap 1px off.
 to_box() {
-  local n='-?[0-9]+(\.[0-9]+)?'
+  local n='-?[0-9]+(\.[0-9]+)?(e[-+]?[0-9]+)?'
   [[ $1 =~ ^$n,$n,$n,$n$ ]] || fail "'$1' is not a box: x,y,width,height"
   local x y w h
   IFS=, read -r x y w h <<<"$1"
+  # JavaScript writes tiny values as 5.6e-14, which takes no second exponent.
+  printf -v x '%.4f' "$x"; printf -v y '%.4f' "$y"; printf -v w '%.4f' "$w"; printf -v h '%.4f' "$h"
   printf -v box '%.0f,%.0f,%.0f,%.0f' "${x}e2" "${y}e2" "${w}e2" "${h}e2"
   IFS=, read -r x y w h <<<"$box"
   ((w > 0 && h > 0)) || fail "box '$1' has no size"
@@ -105,7 +107,8 @@ between() {
   local ax ay aw ah bx by bw bh x y w h size
   IFS=, read -r ax ay aw ah <<<"$1"
   IFS=, read -r bx by bw bh <<<"$2"
-  if ((by >= ay + ah || ay >= by + bh)); then
+  # Parts that touch can overlap by a fraction of a px, so 1px still counts as below.
+  if ((by >= ay + ah - 100 || ay >= by + bh - 100)); then
     if ((ay > by)); then between "$2" "$1"; return; fi
     x=$(max "$ax" "$bx") y=$((ay + ah)) h=$((by - ay - ah)) size=$((by - ay - ah)) axis=y
     w=$(max 2400 $(($(min "$(min $((ax + aw)) $((bx + bw)))" $((x + 24000))) - x)))
@@ -116,6 +119,7 @@ between() {
   fi
   box="$x,$y,$w,$h"
   printf -v px '%.0f' "${size}e-2"
+  [[ $px != -0 ]] || px=0
 }
 
 [ $# -gt 0 ] || { usage; exit 2; }
@@ -210,14 +214,14 @@ done
 
 verdicts=()
 for i in "${!v_label[@]}"; do
-  text=${v_caption[i]}
-  while [[ $text =~ \{([A-Za-z0-9_]+)\} ]]; do
+  text='' rest=${v_caption[i]}
+  while [[ $rest =~ \{([A-Za-z0-9_]+)\} ]]; do
     name=${BASH_REMATCH[1]}
     reading "$i" "$name" || fail "${v_label[i]} quotes {$name}, which it did not read"
-    [[ $value != *"{$name}"* ]] || fail "reading $name quotes itself"
-    text=${text%%"{$name}"*}$value${text#*"{$name}"}
+    text+=${rest%%"{$name}"*}$value
+    rest=${rest#*"{$name}"}
   done
-  v_caption[i]=$text
+  v_caption[i]=$text$rest
 
   verdict=start
   if [[ $i -gt 0 || $kind == fix ]]; then
@@ -264,7 +268,8 @@ draw_version() {
   local mine=() widths=() measure=()
   literal "${v_label[i]}"
   measure+=(-font "$BOLD" -pointsize 28 "label:$words")
-  # Notes run top to bottom, so their lines do not cross.
+  # Notes run top to bottom and horizontal gaps right to left, so that no line
+  # crosses another mark's words.
   while IFS=' ' read -r _ m; do
     [ -n "$m" ] || continue
     mine+=("$m")
@@ -275,7 +280,7 @@ draw_version() {
   done <<<"$(for m in "${!m_type[@]}"; do
     [[ ${m_version[m]} == "$i" ]] || continue
     IFS=, read -r x y w h <<<"${m_box[m]}"
-    echo "$((2 * y + h)) $m"
+    [[ ${m_type[m]} == gapx ]] && echo "$((-x)) $m" || echo "$((2 * y + h)) $m"
   done | sort -n)"
   while read -r n; do widths+=("$n"); done <<<"$("$IM" "${measure[@]}" -format '%w\n' info:)"
 
@@ -309,7 +314,7 @@ draw_version() {
           # Beside a horizontal gap is the second part, so the label goes under the shot.
           local middle=$((x + w / 2)) path="line $((x + w / 2)),$((y + h)) $((x + w / 2)),$((below + 4))"
           lines+=(-fill none -stroke '#ffffffcc' -strokewidth 10 -draw "$path" -stroke "$PINK" -strokewidth 4 -draw "$path" -stroke none)
-          x=$(max 0 $((middle - width / 2 - 14))) y=$below
+          x=$((middle - 2)) y=$below
           below=$((below + 52))
           bottom=$(max "$bottom" "$below")
         else
@@ -424,7 +429,7 @@ done
   alt=${title//[\[\]]/}
   printf '![%s](./%s.png)\n\nPass when %s.\n\n%s\n%s\n%s\n' "$alt" "$(basename "$out")" "$rule" "$labels" "$rules" "$said"
   [[ $sources =~ ^[\|\ ]*$ ]] || echo "$sources"
-} >"$out.md"
+} >"$out.md" || fail "cannot write $out.md"
 echo "$out.png"
 
 status=0
