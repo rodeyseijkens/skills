@@ -51,7 +51,11 @@ After approval:
 - Add approved external candidates under the placement the user chooses, preserving attribution and required support files. Adapt for local conventions without silently dropping source behavior.
 - Update the README and license attribution when newly added skills require it.
 - Do not push unless asked.
-- Commit changes in reviewable logical commits. Do not commit until changes have been checked and the user has approved the scope.
+- Do not commit until changes have been checked and the user has approved the scope. Then give each reason its own commit:
+  - One commit per ported upstream change, named after the local skill it changes, with the source repository and commit in the body. Example: `fix(implement): call tdd before changing behaviour`. One upstream change that touches several skills stays one commit.
+  - One commit per added skill, and one for skills removed together for the same reason, including their README, license, and router entries.
+  - One last `chore(skills): record alignment review against YYYY-MM-DD upstream heads` commit that holds only the `alignment` date and commit metadata. When a skill has both a ported change and new metadata, split the file between the two commits.
+- When the work goes through a PR, merge it with a rebase merge. A squash merge would fold these commits into one.
 
 ## 5. Verify and report
 
