@@ -8,8 +8,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md"
       alignment:
-        date: "2026-12-27"
-        commit: "c00d7366b32ef2322bdf338c32962d7599c189d9"
+        date: "2026-12-29"
+        commit: "558baad362af1352fb24c7998d758ba15ed8d581"
 ---
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.

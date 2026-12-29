@@ -9,8 +9,8 @@ metadata:
       organisation: mattpocock
       url: "https://github.com/mattpocock/skills/blob/main/skills/productivity/to-questionnaire/SKILL.md"
       alignment:
-        date: "2026-12-27"
-        commit: "c00d7366b32ef2322bdf338c32962d7599c189d9"
+        date: "2026-12-29"
+        commit: "558baad362af1352fb24c7998d758ba15ed8d581"
 ---
 
 Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.
