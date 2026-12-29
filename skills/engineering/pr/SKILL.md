@@ -138,8 +138,10 @@ Output the title and body in this shape:
 
 ## Evidence
 
-- **Before:** <screenshot/recording/output/failing test run>
-  **After:** <screenshot/recording/output/passing test run>
+<visible change: one annotated comparison sheet or before/after recording per claim>
+
+- **Before:** <output/failing test run>
+  **After:** <output/passing test run>
 
 ## Merge Danger
 
@@ -183,9 +185,10 @@ exact blocker, and the user is asked before shipping.
 Pick the medium by what a reviewer would otherwise have to run the branch to
 see:
 
-- **Screenshots** for anything visible: UI, layout, styling, rendered docs or
-  charts, a TUI screen. Capture before and after even when tests also cover the
-  change; green tests do not show what the user sees.
+- **A comparison sheet** for anything visible: UI, layout, styling, rendered docs
+  or charts, a TUI screen. One image per claim holds the before and after
+  screenshots, with the difference marked and captioned. Make it even when tests
+  also cover the change; green tests do not show what the user sees.
 - **A screen recording** when the change is motion or a sequence:
   animations, transitions, drag and drop, focus and keyboard flows, loading
   states, a multi-step flow.
@@ -198,13 +201,13 @@ Proof is not the same as a permanent test. When the proof was a temporary test
 or repro that did not clear the repo's testing bar, show its before and after
 output and write `Tests kept: none`.
 
-How to capture the files and reference them in the body is in
-[`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff changes
-anything visible.
+How to capture with any tool, build the sheet, and reference the files in the
+body is in [`VISUAL-EVIDENCE.md`](VISUAL-EVIDENCE.md). Read it whenever the diff
+changes anything visible.
 
-Done when every visible change has a before and after image or recording in the
-body, or the body names each capture attempt and its exact blocker and the user
-has been asked.
+Done when every visible change has a sheet, a before and after recording, or, past
+the three main claims, a line of text in the body; or the body names each capture
+attempt and its exact blocker and the user has been asked.
 
 ### Merge Danger
 
