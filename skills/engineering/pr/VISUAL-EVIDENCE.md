@@ -3,42 +3,137 @@
 Capture the screenshots and recordings for the Evidence section, and get them
 into the PR.
 
+Screenshots go on a **sheet**: before and after in one image, with the difference
+marked and backed by values taken from the running app. Motion goes in a
+recording.
+
+## Claim
+
+A **claim** is an outcome of this PR that a reviewer can see, such as "Orders can
+be placed without a phone number". Pick the three that matter most and give each
+its own sheet or recording. Mention any other visible change in a sentence in the
+Evidence section.
+
+Before capturing, decide for each claim:
+
+- **Rule**: the test After has to meet, decided by values rather than by eye:
+  "the Order button is enabled", "the fields are 24px apart".
+- **Kind**: `fix` if Before was a bug and should fail that test, `change` if
+  Before worked as intended and is there for comparison.
+
+Done when no visible change is left without a claim or a sentence, and each claim
+has its rule and kind.
+
 ## Capture
 
-Keep every capture in your scratch directory, named `before.png`, `after.png`,
-`after.mp4`, and so on.
+Use whatever can see the screen: the session's browser, computer-use, simulator
+or device tools, the project's own test runner, or the operating system's
+screenshot and recording commands. The sheet takes image files and coordinates,
+so the choice is free. Keep every file in your scratch directory.
 
 - **After**: run the branch and capture the changed screen or flow.
 - **Before**: run the base in a separate worktree (`git worktree add --detach
-  <scratch>/base <base>`) and capture the same screen at the same size, so the
-  pair lines up. Remove the worktree when done. A bug fix's before is the bug.
-- **Tools**: use the capture tool the session already has: browser or
-  computer-use tools, Playwright (`page.screenshot`, `recordVideo`), or a
-  desktop skill. When none of those can capture the screen, capture locally
-  as below. When that also fails, the Evidence section names each attempt and
-  its exact blocker, and the user is asked before shipping.
-- **Frame** the change: crop to the window or region that changed, at a size a
-  reviewer can read without zooming. Check every frame for secrets, personal
-  data, and unrelated windows before it leaves the machine.
+  <scratch>/base <base>`) and capture the same screen with the same tool, window
+  size, data, and steps, so the pair lines up. Remove the worktree when done. A
+  bug fix's before is the bug.
+- **Leave the shot unedited.** The script adds the marks and crops.
+- **Read the values and boxes** in the same state as the shot: the values the
+  rule needs, and the box of each part to crop or mark. A page gives both through
+  any tool that can run JavaScript:
 
-Keep each file under 10 MB, GitHub's attachment limit. GitHub plays `.mp4`,
-`.mov` and `.webm` recordings inline, so Playwright's `.webm` needs no
-conversion. Trim a recording to the few seconds that show the change.
+  ```js
+  JSON.stringify({
+    scale: devicePixelRatio,
+    card: box("#checkout-card"),
+    enabled: !document.querySelector("#order").disabled,
+  });
+  function box(selector) {
+    const r = document.querySelector(selector).getBoundingClientRect();
+    return [r.x, r.y, r.width, r.height];
+  }
+  ```
 
-Done when every visible change has a before and an after file, each checked for
-private details, or the Evidence section names each capture attempt and its
-exact blocker and the user has been asked.
+  These count from the window, so they match a window screenshot; for a full-page
+  shot add `scrollX` and `scrollY`. A native app gives boxes through its
+  accessibility tree. Otherwise read them off the image, in image pixels.
+
+When every tool fails to capture the screen, go to
+[When the capture stalls](#when-the-capture-stalls).
+
+### Recordings
+
+Record when the claim is motion or a sequence. Before and after run the same
+steps at the same window size, trimmed to the few seconds that show the change.
+Hold the start and end state for about a second each, so the change can be
+followed.
+
+When one moment carries the claim, take that frame from both recordings and put
+the pair on a sheet above them.
+
+GitHub plays `.mp4`, `.mov` and `.webm` inline; convert anything else.
+
+### Before anything leaves the machine
+
+Check every frame, recordings included, for secrets, personal data, and unrelated
+windows. Keep each file under 10 MB, GitHub's attachment limit, sheets included.
+
+Done when every claim has a before and an after file (a new screen has only the
+after), each checked for private
+details, or the Evidence section names each capture attempt and its exact blocker
+and the user has been asked.
+
+## Sheet
+
+`<this skill>/scripts/evidence-sheet.sh --help` lists the options. It is a bash
+script on top of ImageMagick; write its output to the scratch directory. Versions
+sit next to each other, or below each other when the row would be too wide to
+read.
+
+Use one kind of mark per sheet:
+
+| The change | Option |
+| --- | --- |
+| Something appeared | `--new` in After |
+| Something disappeared | `--removed` in Before |
+| Something was swapped for something else | `--removed` in Before, `--new` in After |
+| A value, state, or position differs | `--note` in both, saying what it means |
+| The space between two parts differs | `--gap` in both |
+| Everything differs | no mark, no crop |
+
+- `--crop`: the surrounding card or section, so there is context. Crop the same
+  element in each version.
+- `--new` and `--removed`: box the complete control, including its label and help
+  text.
+- `--title`: the claim. "Orders can be placed without a phone number", not "Fix
+  `CheckoutForm` validation".
+- `--caption`: built on a reading, `{count} cards`, not "looks right".
+
+Look at the finished PNG at 900px wide, about what GitHub shows:
+
+- The title and marks explain the change without the PR text.
+- Marks line up with their parts and leave all text legible.
+- Nothing important is cropped away or too small to read.
+
+Exit code 1 means the readings contradict the claim. Look for the cause in the
+change or the capture setup, and leave the readings as measured.
+
+A plain image table stands in for the sheet when ImageMagick cannot be installed,
+or when the screen is new and has no before.
+
+Done when the script exits 0 and the PNG meets all three points, or the plain
+table stands in for one of those two reasons.
 
 ## When the capture stalls
 
-When no browser tool can reach the page (gated route, no attached browser,
-remote-only environment), capture locally: run the app, bypass the gate for
-the capture only (an auth bypass is the common case), and fix whatever the
-local environment needs to render faithfully. Shoot before (base branch) and after (branch head) with whatever
-scripted or headless browser the environment offers. Pick a size and fixture
-where the bug actually reproduces. Revert every capture-only edit and verify
-`git status` before pushing; label the bypass in the PR body.
+When no tool can reach the screen (gated route, no attached browser, remote-only
+environment), capture locally: run the app, bypass the gate for the capture only
+(an auth bypass is the common case), and fix whatever the local environment needs
+to render faithfully. Pick a size and fixture where the bug actually reproduces.
+Revert every capture-only edit and verify `git status` before pushing; label the
+bypass in the PR body.
 
+When that also fails, the Evidence section names each attempt and its exact
+blocker, and the user is asked before shipping.
 
 ## Reference
 
@@ -48,19 +143,30 @@ does. Nothing is committed or pushed. When the body references an attached file
 by its local path, `gh` rewrites that reference to the uploaded URL.
 
 Write the body to `<scratch>/body.md`, next to the captures, and reference each
-capture by its relative path. Put an image pair in a table. Put a recording on
-its own line, with its description in the text above, because a video has no
-alt text:
+capture by its relative path. Paste each sheet's `<out>.md` as it is. Put a
+recording on its own line, with its description in the text above, because a
+video has no alt text:
 
 ```markdown
+![Orders can be placed without a phone number](./phone-optional.png)
+
+Pass when the Order button is enabled.
+
 | Before | After |
 | --- | --- |
-| ![before](./before.png) | ![after](./after.png) |
+| ✗ Order enabled: false | ✓ Order enabled: true |
 
-Recording of <what it shows>:
+Before, <what it shows>:
+
+![](./before.mp4)
+
+After, <what it shows>:
 
 ![](./after.mp4)
 ```
+
+Add a sentence below the captures if they used sample data, a stubbed API, or a
+bypassed gate.
 
 The Open step passes one `--attach` per referenced file. Afterwards, read the
 body back with `gh pr view <n> --json body`. When an upload fails, `gh` exits
