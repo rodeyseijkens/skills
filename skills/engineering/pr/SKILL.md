@@ -85,20 +85,25 @@ Dependent PR, the one that must wait:
 
 ```markdown
 > [!CAUTION]
-> **Depends on the PR below.** Merge and deploy it first. <What breaks until it lands.>
+> **Depends on**
 > - owner/repo#123
+>
+> Merge and deploy it first. <What breaks until it lands.>
 ```
 
 Prerequisite PR, the one that must land first:
 
 ```markdown
 > [!WARNING]
-> **Required for the PR below.** Merge and deploy this PR first so <what the other PR needs>.
+> **Required for**
 > - owner/repo#456
+>
+> Merge and deploy this PR first so <what the other PR needs>.
 ```
 
-Keep the plain `owner/repo#123` alone in its bullet, so GitHub shows its title and
-status. State the consequence of landing in the wrong order. Add
+Link the `#number` and state the consequence of landing in the wrong order. Keep
+the link a plain `owner/repo#number` alone in its bullet, so GitHub shows the title
+and status. Add
 the reciprocal banner to the other PR when you can edit it. Use this only for a
 real merge or deploy dependency: landing the other PR first must change whether
 this one works.
