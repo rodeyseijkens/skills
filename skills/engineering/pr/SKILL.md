@@ -101,7 +101,7 @@ Prerequisite PR, the one that must land first:
 > Merge and deploy this PR first so <what the other PR needs>.
 ```
 
-Link the plain `owner/repo#number` in its own bullet and state the consequence of landing in the wrong order. Add
+Link the plain `owner/repo#number` and state the consequence of landing in the wrong order. Add
 the reciprocal banner to the other PR when you can edit it. Use this only for a
 real merge or deploy dependency: landing the other PR first must change whether
 this one works.
