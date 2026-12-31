@@ -31,6 +31,7 @@ Updates and the final report may go unread until the work is complete. Stay acti
 Settle the route before step 1 and name it in your first update:
 
 - **In a worktree, on another branch, or when the default branch requires a PR or status checks**: take the PR route. Look up the branch's rules, because GitHub can let an owner's push bypass them.
+- **When GitHub refuses to return those rules because of the repo's plan** (a 403 that says "Upgrade to GitHub Pro or make this repository public"): take the PR route without asking, unless the user already named a route in this conversation. There is no rule bypass to ask about, and every check on the PR counts as required.
 - **Otherwise, on the default branch in the main checkout**: ask the user through the harness question tool whether to push to the default branch (**direct route**) or use a new branch and a PR (**PR route**). If they already named one in this conversation, take it without asking.
 
 ### Rule bypass
