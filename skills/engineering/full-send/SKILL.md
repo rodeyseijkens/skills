@@ -40,9 +40,9 @@ On the PR route, before step 1, check the default branch for a requirement this 
 - **Rules.** Read `gh api repos/<owner>/<repo>/rules/branches/<default>` and `.../branches/<default>/protection`. A 404 from the second does not rule out rulesets.
 - **Permission.** Read `current_user_can_bypass` from `.../rulesets/<ruleset_id>`, using the ruleset that holds the requirement. Classic protection lets admins bypass unless `enforce_admins` is on.
 
-If the user can bypass it, ask through the harness question tool whether to bypass it or wait, together with any route question. Otherwise, say in the first update what the merge will wait for.
+If the user can bypass it, ask through the harness question tool whether to bypass it or wait. Otherwise, say in the first update what the merge will wait for.
 
-A yes is an **authorized bypass** of that requirement only, for this task's PR. After a no, wait at the gate until it is met.
+A yes is an **authorized bypass** of that requirement only, for this task's PR. Without one, keep watching the PR at the gate until the requirement is met, and do not ask again.
 
 ## Permission boundary
 
@@ -89,4 +89,4 @@ Other threads share this checkout. Move only this task's work, and ask the user 
 
 ## If blocked
 
-Ask the user through the harness question tool if proof is unavailable, the gate cannot pass, the next action falls outside the permission above, or the goal is ambiguous. Otherwise resolve ordinary findings yourself. If approval is required without an authorized bypass, the PR is obsolete, or another PR changes the goal, do not merge or push to the default branch; explain the exact blocker and stop safely.
+Ask the user through the harness question tool if proof is unavailable, the gate cannot pass, the next action falls outside the permission above, or the goal is ambiguous. Otherwise resolve ordinary findings yourself. If the PR is obsolete or another PR changes the goal, do not merge or push to the default branch; explain the exact blocker and stop safely.
