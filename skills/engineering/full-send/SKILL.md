@@ -35,14 +35,14 @@ Settle the route before step 1 and name it in your first update:
 
 ### Rule bypass
 
-Before step 1, check the default branch for a rule this workflow cannot meet, usually a required approval on the user's own PR. Checks and thread resolution do not count.
+On the PR route, before step 1, check the default branch for a requirement this workflow cannot meet, usually an approval on the user's own PR. Checks and thread resolution do not count, because the workflow can meet them.
 
 - **Rules.** Read `gh api repos/<owner>/<repo>/rules/branches/<default>` and `.../branches/<default>/protection`. A 404 from the second does not rule out rulesets.
-- **Permission.** Read `current_user_can_bypass` from `.../rulesets/<ruleset_id>`. `pull_requests_only` excludes the direct route. Classic protection lets admins bypass unless `enforce_admins` is on.
+- **Permission.** Read `current_user_can_bypass` from `.../rulesets/<ruleset_id>`, using the ruleset that holds the requirement. Classic protection lets admins bypass unless `enforce_admins` is on.
 
-If the user can bypass the rule, ask whether to bypass it or wait, together with any route question. Otherwise, say in the first update what the merge will wait for.
+If the user can bypass it, ask through the harness question tool whether to bypass it or wait, together with any route question. Otherwise, say in the first update what the merge will wait for.
 
-A yes is an **authorized bypass** of that rule only, for this task's one PR or push. After a no, stop at the gate until the rule is met.
+A yes is an **authorized bypass** of that requirement only, for this task's PR. After a no, wait at the gate until it is met.
 
 ## Permission boundary
 
@@ -67,7 +67,7 @@ Both routes share steps 1 to 4 and 9. Steps 5 to 8 are the PR route; the direct 
 4. **Review.** Follow `full-stop`'s step 4 (**Review it**) in full. Its spec rule covers every `code-review` in this workflow, with the full-send request as the spec. On the direct route, the diff to review is `git diff origin/<default>...HEAD`, which leaves out uncommitted changes from other threads.
 5. **File or update the PR.** Use the local `pr` skill. Rebase onto the latest default branch first and open a real PR, not a draft. Its Evidence section shows how you proved the change (`Tests kept: none` is fine when no permanent test cleared the repo's bar). Do not create a second PR if one already exists for the branch.
 6. **Babysit.** Use `babysit-pr` to handle CI and review findings. Prove each fix before pushing it.
-7. **Check the merge gate.** On the latest head, confirm everything below, except a rule with an authorized bypass:
+7. **Check the merge gate.** On the latest head, confirm everything below. An authorized bypass excuses only its own requirement and the blocked status it causes; a review that requests changes still blocks:
    - Proof covers every change.
    - Required checks are green.
    - Review bots have finished and every finding is fixed or dismissed with a written reason.
@@ -75,8 +75,8 @@ Both routes share steps 1 to 4 and 9. Steps 5 to 8 are the PR route; the direct 
    - The branch is current with its base and GitHub reports it mergeable.
    - The PR is open, non-draft, and not configured to merge without the user.
    - The merge method follows branch protection and repository policy.
-8. **Merge.** Only after all gate conditions pass, use the repository-approved merge method. Do not force-merge, bypass protections, or merge with unresolved blockers. If a rule with an authorized bypass is still unmet, use `gh pr merge --admin --match-head-commit <full sha>`. `--admin` skips every unmet rule, so recheck the gate first. Confirm GitHub reports the PR merged.
-9. **Report.** Include the route, the PR URL and merge commit (direct route: the pushed commits), proof, review/check outcome, any rule bypassed, decisions made, and remaining risk.
+8. **Merge.** Only after all gate conditions pass, use the repository-approved merge method. Do not force-merge, bypass protections beyond an authorized bypass, or merge with unresolved blockers. If the bypassed requirement is still unmet, use `gh pr merge <number> --<method> --admin --match-head-commit <full sha>`. `--admin` skips every unmet requirement, so recheck the gate first. Confirm GitHub reports the PR merged.
+9. **Report.** Include the route, the PR URL and merge commit (direct route: the pushed commits), proof, review/check outcome, any requirement bypassed, decisions made, and remaining risk.
 
 ## Direct route
 
@@ -89,4 +89,4 @@ Other threads share this checkout. Move only this task's work, and ask the user 
 
 ## If blocked
 
-Ask the user through the harness question tool if proof is unavailable, the gate cannot pass, the next action falls outside the permission above, or the goal is ambiguous. Otherwise resolve ordinary findings yourself. If approval is required, the PR is obsolete, or another PR changes the goal, do not merge or push to the default branch; explain the exact blocker and stop safely.
+Ask the user through the harness question tool if proof is unavailable, the gate cannot pass, the next action falls outside the permission above, or the goal is ambiguous. Otherwise resolve ordinary findings yourself. If approval is required without an authorized bypass, the PR is obsolete, or another PR changes the goal, do not merge or push to the default branch; explain the exact blocker and stop safely.
